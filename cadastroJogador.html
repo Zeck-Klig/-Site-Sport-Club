@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Águia Sport Club - Cadastro de Jogador</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Estilo específico para o formulário */
+    .team-selection {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .team-selection h1 {
+      color: #1C2437;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      color: #1C2437;
+      margin-bottom: 6px;
+    }
+
+    .input-group input,
+    .input-group select {
+      padding: 12px 16px;
+      border: 2px solid #E0E0E0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: #B63C43;
+    }
+
+    .input-group input:invalid:not(:placeholder-shown) {
+      border-color: #e74c3c;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .submit-btn {
+      background: #B63C43;
+      color: white;
+      border: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .submit-btn:hover {
+      background: #9e2f35;
+      transform: scale(1.05);
+    }
+
+    .success-message {
+      text-align: center;
+      color: #27ae60;
+      font-weight: 600;
+      margin-top: 15px;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .success-message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="user-profile">
+      <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+        <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+      </a>
+      <span class="user-name" id="userName">Carregando...</span>
+    </div>
+
+    <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+      <a href="dashboard.html">Jogadores</a>
+      <a href="selecao-times.html" class="nav-chamada">
+        Chamada
+      </a>
+      <a href="staff-list.html">Equipe</a>
+      <a href="index.html">Sobre</a>
+    </nav>
+
+    <div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+      <i class="fas fa-moon"></i>
+    </div>
+
+    <a href="#" class="logout-btn" aria-label="Sair do sistema">
+      <i class="fas fa-sign-out-alt"></i>
+      <span class="logout-text">Sair</span>
+    </a>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="profile-container-player">
+    <div class="team-selection">
+      <h1>Cadastrar Novo Jogador</h1>
+
+      <form id="cadastroJogadorForm" class="form-section">
+        <!-- Seleção de Time -->
+        <div class="input-group">
+          <label for="timeSelect">Time *</label>
+          <select id="timeSelect" required>
+            <option value="" disabled selected>Selecione o time</option>
+            <option value="titular">Time Titular</option>
+            <option value="sub13">Sub-13</option>
+            <option value="sub15">Sub-15</option>
+            <option value="sub17">Sub-17</option>
+            <option value="sub20">Sub-20</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="nome">Nome do jogador *</label>
+          <input type="text" id="nome" placeholder="Ex: João Silva" required>
+        </div>
+
+        <div class="input-group">
+          <label for="idade">Idade *</label>
+          <input type="number" id="idade" placeholder="Ex: 22" min="10" max="40" required>
+        </div>
+
+        <div class="input-group">
+          <label for="nascimento">Data de nascimento *</label>
+          <input type="text" id="nascimento" placeholder="DD/MM/AAAA" maxlength="10" required>
+        </div>
+
+        <div class="input-group">
+          <label for="posicao">Posição *</label>
+          <input type="text" id="posicao" placeholder="Ex: Atacante" required>
+        </div>
+
+        <div class="input-group">
+          <label for="foto">URL da foto (opcional)</label>
+          <input type="url" id="foto" placeholder="https://exemplo.com/foto.jpg">
+        </div>
+
+        <!-- Botão de envio -->
+        <div class="button-group">
+          <button type="submit" class="submit-btn" title="Cadastrar Jogador">
+            <i class="fas fa-check"></i>
+          </button>
+        </div>
+
+        <p class="success-message" id="successMessage">Jogador cadastrado com sucesso!</p>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Águia Sport Club. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+
+  <!-- SCRIPT ESPECÍFICO DO CADASTRO -->
+  <script>
+    // === MÁSCARA DE DATA ===
+    document.getElementById('nascimento').addEventListener('input', function(e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 2) v = v.substring(0,2) + '/' + v.substring(2);
+      if (v.length > 5) v = v.substring(0,5) + '/' + v.substring(5,9);
+      e.target.value = v;
+    });
+
+    // === VALIDAÇÃO DE URL DE FOTO ===
+    const fotoInput = document.getElementById('foto');
+    fotoInput.addEventListener('blur', () => {
+      const url = fotoInput.value;
+      if (url && !url.match(/^https?:\/\/.+/i)) {
+        fotoInput.style.borderColor = '#e74c3c';
+      } else {
+        fotoInput.style.borderColor = '#E0E0E0';
+      }
+    });
+
+    // === CADASTRO NO FIREBASE ===
+    document.getElementById('cadastroJogadorForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const time = document.getElementById('timeSelect').value;
+      const nome = document.getElementById('nome').value.trim();
+      const idade = document.getElementById('idade').value;
+      const nascimento = document.getElementById('nascimento').value;
+      const posicao = document.getElementById('posicao').value.trim();
+      const foto = document.getElementById('foto').value.trim();
+
+      // Validação básica
+      if (!time) return alert('Selecione um time.');
+      if (!nome || !idade || !nascimento || !posicao) return alert('Preencha todos os campos obrigatórios.');
+      if (!nascimento.match(/^\d{2}\/\d{2}\/\d{4}$/)) return alert('Data inválida. Use DD/MM/AAAA.');
+
+      const id = Date.now().toString(); // ID único
+
+      const novoJogador = {
+        id,
+        nome,
+        idade: parseInt(idade),
+        nascimento,
+        posicao,
+        foto: foto || '',
+        titular: time === 'titular'
+      };
+
+      // Salva no Firebase no caminho correto
+      database.ref(`atletas/${time}/${id}`).set(novoJogador)
+        .then(() => {
+          document.getElementById('successMessage').classList.add('show');
+          setTimeout(() => {
+            document.getElementById('successMessage').classList.remove('show');
+            document.getElementById('cadastroJogadorForm').reset();
+          }, 2000);
+        })
+        .catch(err => {
+          console.error(err);
+          alert('Erro ao cadastrar: ' + err.message);
+        });
+    });
+  </script>
+</body>
+</html>

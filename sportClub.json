@@ -1,0 +1,1473 @@
+{
+  "atletas": {
+    "titular": {
+      "jogador_001": {
+        "id": "jogador_001",
+        "nome": "Lucas Silva",
+        "idade": 23,
+        "nascimento": "12/03/2002",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1594737625785-1b94f2a973f7?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true,
+        "stats": "Jogos: 12 | Gols: 8 | Assistências: 3",
+        "history": "Capitão do time principal. Destaque no Paulistão 2024.",
+        "technical": "Finalização forte. Bom drible em velocidade.",
+        "psychological": "Líder. Focado. Resiliente."
+      },
+      "jogador_002": {
+        "id": "jogador_002",
+        "nome": "Pedro Henrique",
+        "idade": 22,
+        "nascimento": "05/08/2003",
+        "posicao": "Meio-campo",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true,
+        "stats": "Jogos: 10 | Gols: 2 | Assistências: 5",
+        "history": "Formado na base do Águia. Volante moderno.",
+        "technical": "Marcação forte. Bom passe longo.",
+        "psychological": "Calmo. Inteligente em campo."
+      },
+      "jogador_003": {
+        "id": "jogador_003",
+        "nome": "Gabriel Costa",
+        "idade": 21,
+        "nascimento": "19/11/2004",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true,
+        "stats": "Jogos: 11 | Gols: 1 | Assistências: 0",
+        "history": "Líder da defesa. Capitão do Sub-20 em 2023.",
+        "technical": "Excelente no jogo aéreo. Saída de bola limpa.",
+        "psychological": "Forte mentalmente. Bom comunicador."
+      },
+      "jogador_004": {
+        "id": "jogador_004",
+        "nome": "Matheus Lima",
+        "idade": 24,
+        "nascimento": "03/06/2001",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/3584928/pexels-photo-3584928.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true,
+        "stats": "Jogos: 12 | Gols Sofridos: 9 | Defesas: 42",
+        "history": "Ex-Corinthians. Referência na meta.",
+        "technical": "Grande envergadura. Excelente no 1x1.",
+        "psychological": "Concentrado. Seguro."
+      },
+      "jogador_005": {
+        "id": "jogador_005",
+        "nome": "João Mendes",
+        "idade": 20,
+        "nascimento": "22/09/2005",
+        "posicao": "Lateral Esquerdo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true,
+        "stats": "Jogos: 10 | Assistências: 2",
+        "history": "Velocidade e cruzamento preciso.",
+        "technical": "Bom apoio ofensivo. Forte na marcação.",
+        "psychological": "Ágil. Corajoso."
+      },
+      "jogador_006": {
+        "id": "jogador_006",
+        "nome": "Vinícius Torres",
+        "idade": 25,
+        "nascimento": "17/01/2000",
+        "posicao": "Volante",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true,
+        "stats": "Jogos: 11 | Desarmes: 28",
+        "history": "Cão de guarda do meio-campo.",
+        "technical": "Leitura de jogo. Força física.",
+        "psychological": "Guerreiro. Intenso."
+      },
+      "jogador_007": {
+        "id": "jogador_007",
+        "nome": "Felipe Pereira",
+        "idade": 21,
+        "nascimento": "03/04/2004",
+        "posicao": "Meia-atacante",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true,
+        "stats": "Jogos: 9 | Gols: 3 | Assistências: 4",
+        "history": "Criativo. Visão de jogo.",
+        "technical": "Drible curto. Passe final.",
+        "psychological": "Criativo. Calmo."
+      },
+      "jogador_008": {
+        "id": "jogador_008",
+        "nome": "Rafael Silva",
+        "idade": 23,
+        "nascimento": "18/09/2002",
+        "posicao": "Lateral Direito",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_009": {
+        "id": "jogador_009",
+        "nome": "Thiago Castro",
+        "idade": 22,
+        "nascimento": "07/07/2003",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_010": {
+        "id": "jogador_010",
+        "nome": "Bruno Gomes",
+        "idade": 24,
+        "nascimento": "25/12/2001",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_011": {
+        "id": "jogador_011",
+        "nome": "Diego Barbosa",
+        "idade": 19,
+        "nascimento": "09/01/2006",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_012": {
+        "id": "jogador_012",
+        "nome": "Enzo Duarte",
+        "idade": 20,
+        "nascimento": "05/05/2005",
+        "posicao": "Meio-campo",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_013": {
+        "id": "jogador_013",
+        "nome": "Arthur Nunes",
+        "idade": 21,
+        "nascimento": "11/11/2004",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_014": {
+        "id": "jogador_014",
+        "nome": "Samuel Rocha",
+        "idade": 22,
+        "nascimento": "21/02/2003",
+        "posicao": "Lateral Esquerdo",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_015": {
+        "id": "jogador_015",
+        "nome": "Leonardo Almeida",
+        "idade": 19,
+        "nascimento": "08/10/2006",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_016": {
+        "id": "jogador_016",
+        "nome": "Gustavo Ferreira",
+        "idade": 23,
+        "nascimento": "30/04/2002",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_017": {
+        "id": "jogador_017",
+        "nome": "Nicolas Costa",
+        "idade": 20,
+        "nascimento": "14/07/2005",
+        "posicao": "Meia-atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_018": {
+        "id": "jogador_018",
+        "nome": "Caio Mendes",
+        "idade": 21,
+        "nascimento": "22/03/2004",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_019": {
+        "id": "jogador_019",
+        "nome": "Eduardo Lima",
+        "idade": 24,
+        "nascimento": "01/06/2001",
+        "posicao": "Goleiro",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_020": {
+        "id": "jogador_020",
+        "nome": "Ryan Souza",
+        "idade": 19,
+        "nascimento": "15/09/2006",
+        "posicao": "Lateral Direito",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_021": {
+        "id": "jogador_021",
+        "nome": "Otávio Ribeiro",
+        "idade": 22,
+        "nascimento": "28/11/2003",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_022": {
+        "id": "jogador_022",
+        "nome": "Henrique Ferreira",
+        "idade": 20,
+        "nascimento": "10/04/2005",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_023": {
+        "id": "jogador_023",
+        "nome": "Yuri Costa",
+        "idade": 21,
+        "nascimento": "19/08/2004",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_024": {
+        "id": "jogador_024",
+        "nome": "Santiago Lima",
+        "idade": 23,
+        "nascimento": "07/02/2002",
+        "posicao": "Volante",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_025": {
+        "id": "jogador_025",
+        "nome": "Benício Santos",
+        "idade": 19,
+        "nascimento": "30/12/2005",
+        "posicao": "Meia-atacante",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_026": {
+        "id": "jogador_026",
+        "nome": "Lorenzo Oliveira",
+        "idade": 22,
+        "nascimento": "16/05/2003",
+        "posicao": "Lateral Esquerdo",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_027": {
+        "id": "jogador_027",
+        "nome": "Murilo Duarte",
+        "idade": 20,
+        "nascimento": "22/07/2005",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_028": {
+        "id": "jogador_028",
+        "nome": "Pietro Mendes",
+        "idade": 21,
+        "nascimento": "04/10/2004",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_029": {
+        "id": "jogador_029",
+        "nome": "Heitor Rocha",
+        "idade": 23,
+        "nascimento": "11/03/2002",
+        "posicao": "Goleiro",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      },
+      "jogador_030": {
+        "id": "jogador_030",
+        "nome": "Davi Torres",
+        "idade": 19,
+        "nascimento": "25/01/2006",
+        "posicao": "Lateral Direito",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "titular",
+        "titular": true
+      }
+    },
+
+    "sub20": {
+      "jogador_101": {
+        "id": "jogador_101",
+        "nome": "Otávio Almeida",
+        "idade": 19,
+        "nascimento": "03/04/2006",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_102": {
+        "id": "jogador_102",
+        "nome": "Kauê Silva",
+        "idade": 18,
+        "nascimento": "18/09/2006",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_103": {
+        "id": "jogador_103",
+        "nome": "Noah Costa",
+        "idade": 19,
+        "nascimento": "07/07/2006",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_104": {
+        "id": "jogador_104",
+        "nome": "Ryan Lima",
+        "idade": 18,
+        "nascimento": "22/03/2007",
+        "posicao": "Goleiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_105": {
+        "id": "jogador_105",
+        "nome": "Benício Mendes",
+        "idade": 19,
+        "nascimento": "15/11/2005",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_106": {
+        "id": "jogador_106",
+        "nome": "Lorenzo Santos",
+        "idade": 18,
+        "nascimento": "29/06/2007",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_107": {
+        "id": "jogador_107",
+        "nome": "Murilo Oliveira",
+        "idade": 19,
+        "nascimento": "12/02/2006",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_108": {
+        "id": "jogador_108",
+        "nome": "Pietro Duarte",
+        "idade": 18,
+        "nascimento": "05/08/2007",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_109": {
+        "id": "jogador_109",
+        "nome": "Heitor Rocha",
+        "idade": 19,
+        "nascimento": "21/01/2006",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_110": {
+        "id": "jogador_110",
+        "nome": "Davi Ferreira",
+        "idade": 18,
+        "nascimento": "14/10/2006",
+        "posicao": "Lateral",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_111": {
+        "id": "jogador_111",
+        "nome": "Theo Nunes",
+        "idade": 19,
+        "nascimento": "08/05/2006",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_112": {
+        "id": "jogador_112",
+        "nome": "Enzo Costa",
+        "idade": 18,
+        "nascimento": "30/07/2007",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_113": {
+        "id": "jogador_113",
+        "nome": "Bernardo Lima",
+        "idade": 19,
+        "nascimento": "17/04/2006",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_114": {
+        "id": "jogador_114",
+        "nome": "Lucca Mendes",
+        "idade": 18,
+        "nascimento": "11/12/2006",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_115": {
+        "id": "jogador_115",
+        "nome": "Benício Santos",
+        "idade": 19,
+        "nascimento": "25/09/2005",
+        "posicao": "Volante",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_116": {
+        "id": "jogador_116",
+        "nome": "Lorenzo Oliveira",
+        "idade": 18,
+        "nascimento": "03/03/2007",
+        "posicao": "Meia",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_117": {
+        "id": "jogador_117",
+        "nome": "Murilo Duarte",
+        "idade": 19,
+        "nascimento": "19/06/2006",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_118": {
+        "id": "jogador_118",
+        "nome": "Pietro Rocha",
+        "idade": 18,
+        "nascimento": "27/11/2006",
+        "posicao": "Lateral",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_119": {
+        "id": "jogador_119",
+        "nome": "Heitor Ferreira",
+        "idade": 19,
+        "nascimento": "01/08/2006",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_120": {
+        "id": "jogador_120",
+        "nome": "Davi Costa",
+        "idade": 18,
+        "nascimento": "16/05/2007",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_121": {
+        "id": "jogador_121",
+        "nome": "Theo Lima",
+        "idade": 19,
+        "nascimento": "30/01/2006",
+        "posicao": "Meio-campo",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_122": {
+        "id": "jogador_122",
+        "nome": "Enzo Mendes",
+        "idade": 18,
+        "nascimento": "13/10/2006",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_123": {
+        "id": "jogador_123",
+        "nome": "Bernardo Santos",
+        "idade": 19,
+        "nascimento": "07/04/2006",
+        "posicao": "Volante",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_124": {
+        "id": "jogador_124",
+        "nome": "Lucca Oliveira",
+        "idade": 18,
+        "nascimento": "21/12/2006",
+        "posicao": "Meia",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_125": {
+        "id": "jogador_125",
+        "nome": "Benício Duarte",
+        "idade": 19,
+        "nascimento": "04/09/2005",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_126": {
+        "id": "jogador_126",
+        "nome": "Lorenzo Rocha",
+        "idade": 18,
+        "nascimento": "18/07/2007",
+        "posicao": "Lateral",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_127": {
+        "id": "jogador_127",
+        "nome": "Murilo Ferreira",
+        "idade": 19,
+        "nascimento": "11/02/2006",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_128": {
+        "id": "jogador_128",
+        "nome": "Pietro Costa",
+        "idade": 18,
+        "nascimento": "25/10/2006",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_129": {
+        "id": "jogador_129",
+        "nome": "Heitor Lima",
+        "idade": 19,
+        "nascimento": "08/06/2006",
+        "posicao": "Meio-campo",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      },
+      "jogador_130": {
+        "id": "jogador_130",
+        "nome": "Davi Mendes",
+        "idade": 18,
+        "nascimento": "22/01/2007",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub20",
+        "titular": false
+      }
+    },
+
+    "sub17": {
+      "jogador_201": {
+        "id": "jogador_201",
+        "nome": "Yago Almeida",
+        "idade": 17,
+        "nascimento": "09/01/2008",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_202": {
+        "id": "jogador_202",
+        "nome": "Kauan Silva",
+        "idade": 16,
+        "nascimento": "17/08/2009",
+        "posicao": "Lateral Direito",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_203": {
+        "id": "jogador_203",
+        "nome": "Noah Costa",
+        "idade": 17,
+        "nascimento": "25/12/2007",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_204": {
+        "id": "jogador_204",
+        "nome": "Ryan Lima",
+        "idade": 16,
+        "nascimento": "03/05/2009",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_205": {
+        "id": "jogador_205",
+        "nome": "Benício Mendes",
+        "idade": 17,
+        "nascimento": "11/09/2008",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_206": {
+        "id": "jogador_206",
+        "nome": "Lorenzo Santos",
+        "idade": 16,
+        "nascimento": "19/04/2009",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_207": {
+        "id": "jogador_207",
+        "nome": "Murilo Oliveira",
+        "idade": 17,
+        "nascimento": "27/11/2007",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_208": {
+        "id": "jogador_208",
+        "nome": "Pietro Duarte",
+        "idade": 16,
+        "nascimento": "05/07/2009",
+        "posicao": "Lateral Esquerdo",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_209": {
+        "id": "jogador_209",
+        "nome": "Heitor Rocha",
+        "idade": 17,
+        "nascimento": "13/02/2008",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_210": {
+        "id": "jogador_210",
+        "nome": "Davi Ferreira",
+        "idade": 16,
+        "nascimento": "21/10/2008",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_211": {
+        "id": "jogador_211",
+        "nome": "Theo Costa",
+        "idade": 17,
+        "nascimento": "29/06/2008",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_212": {
+        "id": "jogador_212",
+        "nome": "Enzo Lima",
+        "idade": 16,
+        "nascimento": "07/03/2009",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_213": {
+        "id": "jogador_213",
+        "nome": "Bernardo Mendes",
+        "idade": 17,
+        "nascimento": "15/12/2007",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_214": {
+        "id": "jogador_214",
+        "nome": "Lucca Santos",
+        "idade": 16,
+        "nascimento": "23/08/2009",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_215": {
+        "id": "jogador_215",
+        "nome": "Benício Oliveira",
+        "idade": 17,
+        "nascimento": "01/05/2008",
+        "posicao": "Goleiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_216": {
+        "id": "jogador_216",
+        "nome": "Lorenzo Duarte",
+        "idade": 16,
+        "nascimento": "09/01/2009",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_217": {
+        "id": "jogador_217",
+        "nome": "Murilo Rocha",
+        "idade": 17,
+        "nascimento": "17/09/2007",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_218": {
+        "id": "jogador_218",
+        "nome": "Pietro Ferreira",
+        "idade": 16,
+        "nascimento": "25/04/2009",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_219": {
+        "id": "jogador_219",
+        "nome": "Heitor Costa",
+        "idade": 17,
+        "nascimento": "03/11/2007",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_220": {
+        "id": "jogador_220",
+        "nome": "Davi Lima",
+        "idade": 16,
+        "nascimento": "11/07/2009",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_221": {
+        "id": "jogador_221",
+        "nome": "Theo Mendes",
+        "idade": 17,
+        "nascimento": "19/02/2008",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_222": {
+        "id": "jogador_222",
+        "nome": "Enzo Santos",
+        "idade": 16,
+        "nascimento": "27/10/2008",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_223": {
+        "id": "jogador_223",
+        "nome": "Bernardo Oliveira",
+        "idade": 17,
+        "nascimento": "05/06/2008",
+        "posicao": "Goleiro",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_224": {
+        "id": "jogador_224",
+        "nome": "Lucca Duarte",
+        "idade": 16,
+        "nascimento": "13/01/2009",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_225": {
+        "id": "jogador_225",
+        "nome": "Benício Rocha",
+        "idade": 17,
+        "nascimento": "21/09/2007",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_226": {
+        "id": "jogador_226",
+        "nome": "Lorenzo Ferreira",
+        "idade": 16,
+        "nascimento": "29/05/2009",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_227": {
+        "id": "jogador_227",
+        "nome": "Murilo Costa",
+        "idade": 17,
+        "nascimento": "07/02/2008",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_228": {
+        "id": "jogador_228",
+        "nome": "Pietro Lima",
+        "idade": 16,
+        "nascimento": "15/10/2008",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_229": {
+        "id": "jogador_229",
+        "nome": "Heitor Mendes",
+        "idade": 17,
+        "nascimento": "23/07/2008",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      },
+      "jogador_230": {
+        "id": "jogador_230",
+        "nome": "Davi Santos",
+        "idade": 16,
+        "nascimento": "31/03/2009",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub17",
+        "titular": false
+      }
+    },
+
+    "sub15": {
+      "jogador_301": {
+        "id": "jogador_301",
+        "nome": "Ryan Almeida",
+        "idade": 15,
+        "nascimento": "21/02/2010",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_302": {
+        "id": "jogador_302",
+        "nome": "Kauã Silva",
+        "idade": 14,
+        "nascimento": "11/11/2010",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_303": {
+        "id": "jogador_303",
+        "nome": "Noah Costa",
+        "idade": 15,
+        "nascimento": "05/05/2010",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_304": {
+        "id": "jogador_304",
+        "nome": "Benício Lima",
+        "idade": 14,
+        "nascimento": "19/08/2011",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_305": {
+        "id": "jogador_305",
+        "nome": "Lorenzo Mendes",
+        "idade": 15,
+        "nascimento": "03/01/2010",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_306": {
+        "id": "jogador_306",
+        "nome": "Murilo Santos",
+        "idade": 14,
+        "nascimento": "17/09/2011",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_307": {
+        "id": "jogador_307",
+        "nome": "Pietro Oliveira",
+        "idade": 15,
+        "nascimento": "25/04/2010",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_308": {
+        "id": "jogador_308",
+        "nome": "Heitor Duarte",
+        "idade": 14,
+        "nascimento": "13/12/2010",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_309": {
+        "id": "jogador_309",
+        "nome": "Davi Rocha",
+        "idade": 15,
+        "nascimento": "07/06/2010",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_310": {
+        "id": "jogador_310",
+        "nome": "Theo Ferreira",
+        "idade": 14,
+        "nascimento": "21/03/2011",
+        "posicao": "Lateral",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_311": {
+        "id": "jogador_311",
+        "nome": "Enzo Costa",
+        "idade": 15,
+        "nascimento": "29/10/2010",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_312": {
+        "id": "jogador_312",
+        "nome": "Bernardo Lima",
+        "idade": 14,
+        "nascimento": "15/07/2011",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_313": {
+        "id": "jogador_313",
+        "nome": "Lucca Mendes",
+        "idade": 15,
+        "nascimento": "23/03/2010",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_314": {
+        "id": "jogador_314",
+        "nome": "Benício Santos",
+        "idade": 14,
+        "nascimento": "09/11/2011",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_315": {
+        "id": "jogador_315",
+        "nome": "Lorenzo Oliveira",
+        "idade": 15,
+        "nascimento": "17/06/2010",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_316": {
+        "id": "jogador_316",
+        "nome": "Murilo Duarte",
+        "idade": 14,
+        "nascimento": "25/02/2011",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_317": {
+        "id": "jogador_317",
+        "nome": "Pietro Rocha",
+        "idade": 15,
+        "nascimento": "04/09/2010",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_318": {
+        "id": "jogador_318",
+        "nome": "Heitor Ferreira",
+        "idade": 14,
+        "nascimento": "12/05/2011",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_319": {
+        "id": "jogador_319",
+        "nome": "Davi Costa",
+        "idade": 15,
+        "nascimento": "20/01/2010",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_320": {
+        "id": "jogador_320",
+        "nome": "Theo Lima",
+        "idade": 14,
+        "nascimento": "28/10/2011",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_321": {
+        "id": "jogador_321",
+        "nome": "Enzo Mendes",
+        "idade": 15,
+        "nascimento": "06/07/2010",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_322": {
+        "id": "jogador_322",
+        "nome": "Bernardo Santos",
+        "idade": 14,
+        "nascimento": "14/04/2011",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_323": {
+        "id": "jogador_323",
+        "nome": "Lucca Oliveira",
+        "idade": 15,
+        "nascimento": "22/12/2010",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_324": {
+        "id": "jogador_324",
+        "nome": "Benício Duarte",
+        "idade": 14,
+        "nascimento": "30/08/2011",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_325": {
+        "id": "jogador_325",
+        "nome": "Lorenzo Rocha",
+        "idade": 15,
+        "nascimento": "08/05/2010",
+        "posicao": "Volante",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      },
+      "jogador_326": {
+        "id": "jogador_326",
+        "nome": "Murilo Ferreira",
+        "idade": 15,
+        "nascimento": "01/01/2010",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub15",
+        "titular": false
+      }
+    },
+
+    "sub13": {
+      "jogador_401": {
+        "id": "jogador_401",
+        "nome": "Enzo Silva",
+        "idade": 12,
+        "nascimento": "14/07/2013",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_402": {
+        "id": "jogador_402",
+        "nome": "Theo Almeida",
+        "idade": 13,
+        "nascimento": "30/04/2012",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_403": {
+        "id": "jogador_403",
+        "nome": "Davi Costa",
+        "idade": 12,
+        "nascimento": "08/10/2013",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_404": {
+        "id": "jogador_404",
+        "nome": "Heitor Lima",
+        "idade": 13,
+        "nascimento": "22/06/2012",
+        "posicao": "Goleiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_405": {
+        "id": "jogador_405",
+        "nome": "Bernardo Mendes",
+        "idade": 12,
+        "nascimento": "11/11/2013",
+        "posicao": "Lateral",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_406": {
+        "id": "jogador_406",
+        "nome": "Lucca Santos",
+        "idade": 13,
+        "nascimento": "05/03/2012",
+        "posicao": "Volante",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_407": {
+        "id": "jogador_407",
+        "nome": "Murilo Oliveira",
+        "idade": 12,
+        "nascimento": "19/09/2013",
+        "posicao": "Meia",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_408": {
+        "id": "jogador_408",
+        "nome": "Benício Duarte",
+        "idade": 13,
+        "nascimento": "27/05/2012",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_409": {
+        "id": "jogador_409",
+        "nome": "Lorenzo Rocha",
+        "idade": 12,
+        "nascimento": "13/01/2013",
+        "posicao": "Zagueiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_410": {
+        "id": "jogador_410",
+        "nome": "Pietro Ferreira",
+        "idade": 13,
+        "nascimento": "21/08/2012",
+        "posicao": "Lateral",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_411": {
+        "id": "jogador_411",
+        "nome": "Heitor Costa",
+        "idade": 12,
+        "nascimento": "04/04/2013",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_412": {
+        "id": "jogador_412",
+        "nome": "Davi Lima",
+        "idade": 13,
+        "nascimento": "18/12/2011",
+        "posicao": "Meio-campo",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_413": {
+        "id": "jogador_413",
+        "nome": "Theo Mendes",
+        "idade": 12,
+        "nascimento": "07/07/2013",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_414": {
+        "id": "jogador_414",
+        "nome": "Enzo Santos",
+        "idade": 13,
+        "nascimento": "15/02/2012",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_415": {
+        "id": "jogador_415",
+        "nome": "Bernardo Oliveira",
+        "idade": 12,
+        "nascimento": "23/10/2013",
+        "posicao": "Volante",
+        "foto": "https://images.pexels.com/photos/789296/pexels-photo-789296.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_416": {
+        "id": "jogador_416",
+        "nome": "Lucca Duarte",
+        "idade": 13,
+        "nascimento": "01/06/2012",
+        "posicao": "Meia",
+        "foto": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_417": {
+        "id": "jogador_417",
+        "nome": "Benício Rocha",
+        "idade": 12,
+        "nascimento": "09/01/2013",
+        "posicao": "Atacante",
+        "foto": "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_418": {
+        "id": "jogador_418",
+        "nome": "Lorenzo Ferreira",
+        "idade": 13,
+        "nascimento": "17/09/2011",
+        "posicao": "Lateral",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_419": {
+        "id": "jogador_419",
+        "nome": "Murilo Costa",
+        "idade": 12,
+        "nascimento": "25/05/2013",
+        "posicao": "Goleiro",
+        "foto": "https://images.pexels.com/photos/789812/pexels-photo-789812.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_420": {
+        "id": "jogador_420",
+        "nome": "Pietro Lima",
+        "idade": 13,
+        "nascimento": "03/02/2012",
+        "posicao": "Zagueiro",
+        "foto": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_421": {
+        "id": "jogador_421",
+        "nome": "Heitor Mendes",
+        "idade": 12,
+        "nascimento": "11/11/2013",
+        "posicao": "Meio-campo",
+        "foto": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      },
+      "jogador_422": {
+        "id": "jogador_422",
+        "nome": "Davi Santos",
+        "idade": 13,
+        "nascimento": "19/08/2011",
+        "posicao": "Atacante",
+        "foto": "https://images.unsplash.com/photo-1602233158242-3ba0ac4d2167?w=400&h=400&fit=crop",
+        "time": "sub13",
+        "titular": false
+      }
+    }
+  },
+
+  "staff": {
+    "staff_001": {
+      "id": "staff_001",
+      "nome": "Felipe Galdino",
+      "email": "felipe@aguia.com",
+      "nascimento": "26/06/1988",
+      "cargo": "Treinador",
+      "foto": "https://firebasestorage.googleapis.com/v0/b/seu-projeto.appspot.com/o/staff_photos%2Fuid_felipe_001.jpg?alt=media",
+      "telefone": "(11) 99999-8888",
+      "instagram": "@Felipe_Galdino",
+      "uid": "uid_felipe_001"
+    },
+    "staff_002": {
+      "id": "staff_002",
+      "nome": "Carol Almeida",
+      "email": "carol@aguia.com",
+      "nascimento": "12/03/1990",
+      "cargo": "Psicóloga",
+      "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+      "telefone": "(11) 98765-4321",
+      "instagram": "@Carol_Almeida",
+      "uid": "uid_carol_002"
+    },
+    "staff_003": {
+      "id": "staff_003",
+      "nome": "Jessica Monteiro",
+      "email": "jessica@aguia.com",
+      "nascimento": "05/08/1987",
+      "cargo": "Terapeuta",
+      "foto": "https://images.unsplash.com/photo-1580489940927-4777d3e0e484?w=400&h=400&fit=crop",
+      "telefone": "(11) 99876-5432",
+      "instagram": "@Jessica_Monteiro",
+      "uid": "uid_jessica_003"
+    },
+    "staff_004": {
+      "id": "staff_004",
+      "nome": "Zeck Kliglinton",
+      "email": "zeckkliglinton@gmail.com",
+      "nascimento": "19/07/2007",
+      "cargo": "Desenvolvedor",
+      "foto": "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?w=400&h=400&fit=crop",
+      "telefone": "(19) 99861-9699",
+      "instagram": "@Zeck_Klig",
+      "uid": "uid_zeck_004"
+    }
+  }
+}

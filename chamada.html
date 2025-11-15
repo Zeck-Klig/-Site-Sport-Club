@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chamada - Águia</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* === ESTILO ESPECÍFICO PARA CHAMADA === */
+    .chamada-container {
+      padding: 100px 20px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .chamada-header {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #1C2437;
+    }
+
+    .chamada-header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .chamada-header p {
+      color: #B63C43;
+      font-weight: 600;
+    }
+
+    .atleta-item {
+      background: #F6F5F6;
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+    }
+
+    .atleta-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .atleta-checkbox {
+      width: 24px;
+      height: 24px;
+      accent-color: #B63C43;
+      cursor: pointer;
+    }
+
+    .atleta-info h3 {
+      font-size: 1.15rem;
+      color: #1C2437;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .atleta-info p {
+      font-size: 0.9rem;
+      color: #666;
+      margin: 4px 0 0;
+    }
+
+    .chamada-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn-confirmar {
+      background: #B63C43;
+      color: #F6F5F6;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-confirmar:hover {
+      background: #9e2f35;
+      transform: translateY(-1px);
+    }
+
+    .presenca-count {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #1C2437;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .atleta-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+      }
+      .atleta-checkbox {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="user-profile">
+      <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+        <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+      </a>
+      <span class="user-name" id="userName">Carregando...</span>
+    </div>
+
+    <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+      <a href="dashboard.html">Jogadores</a>
+      <a href="selecao-times.html" class="nav-chamada">
+        Chamada
+      </a>
+      <a href="staff-list.html">Equipe</a>
+      <a href="index.html">Sobre</a>
+    </nav>
+
+    <div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+      <i class="fas fa-moon"></i>
+    </div>
+
+    <a href="#" class="logout-btn" aria-label="Sair do sistema">
+      <i class="fas fa-sign-out-alt"></i>
+      <span class="logout-text">Sair</span>
+    </a>
+  </header>
+
+  <!-- MAIN -->
+  <main class="chamada-container">
+    <div class="chamada-header">
+      <h1 id="nomeTime">Carregando...</h1>
+      <p id="dataAtual"></p>
+    </div>
+
+    <div id="listaAtletas">
+      <!-- Carregado via Firebase -->
+    </div>
+
+    <div class="chamada-actions">
+      <button class="btn-confirmar" onclick="finalizarChamada()">
+        Finalizar Chamada
+      </button>
+    </div>
+
+    <p class="presenca-count" id="contadorPresenca">0 de 0 presentes</p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Águia Sport Club</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+
+  <!-- SCRIPT ESPECÍFICO PARA CHAMADA -->
+  <script>
+    // === CONFIGURAÇÃO DE DATA E TIME ===
+    const urlParams = new URLSearchParams(window.location.search);
+    const timeKey = urlParams.get('time') || 'titular';
+
+    const nomesTimes = {
+      titular: "Time Titular",
+      sub13: "Sub-13",
+      sub15: "Sub-15",
+      sub17: "Sub-17",
+      sub20: "Sub-20"
+    };
+
+    document.getElementById('nomeTime').textContent = nomesTimes[timeKey] || "Time";
+    document.getElementById('dataAtual').textContent = new Date().toLocaleDateString('pt-BR', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    // === CARREGAR ATLETAS DO FIREBASE ===
+    const lista = document.getElementById('listaAtletas');
+    let atletas = [];
+
+    database.ref(`atletas/${timeKey}`).on('value', snap => {
+      const data = snap.val() || {};
+      atletas = Object.values(data);
+      renderizarAtletas();
+    });
+
+    function renderizarAtletas() {
+      lista.innerHTML = '';
+      if (atletas.length === 0) {
+        lista.innerHTML = '<p style="text-align:center;color:#666;">Nenhum atleta cadastrado neste time.</p>';
+        atualizarContador();
+        return;
+      }
+
+      atletas.forEach((atleta, index) => {
+        const item = document.createElement('div');
+        item.className = 'atleta-item';
+        item.innerHTML = `
+          <input type="checkbox" class="atleta-checkbox" id="atleta${index}" checked>
+          <label for="atleta${index}" style="flex: 1; cursor: pointer;">
+            <div class="atleta-info">
+              <h3>${atleta.nome}</h3>
+              <p>${atleta.posicao}</p>
+            </div>
+          </label>
+        `;
+        lista.appendChild(item);
+      });
+
+      // Adiciona evento de mudança
+      lista.addEventListener('change', atualizarContador);
+      setTimeout(atualizarContador, 100);
+    }
+
+    // === CONTADOR DE PRESENÇA ===
+    function atualizarContador() {
+      const total = atletas.length;
+      const presentes = document.querySelectorAll('.atleta-checkbox:checked').length;
+      document.getElementById('contadorPresenca').textContent = `${presentes} de ${total} presentes`;
+    }
+
+    // === FINALIZAR CHAMADA ===
+    window.finalizarChamada = function() {
+      const presentes = Array.from(document.querySelectorAll('.atleta-checkbox:checked'))
+        .map(cb => cb.closest('.atleta-item').querySelector('h3').textContent);
+
+      const ausentes = Array.from(document.querySelectorAll('.atleta-checkbox:not(:checked)'))
+        .map(cb => cb.closest('.atleta-item').querySelector('h3').textContent);
+
+      const mensagem = `
+Chamada Finalizada!
+
+Time: ${nomesTimes[timeKey] || timeKey}
+Data: ${new Date().toLocaleDateString('pt-BR')}
+
+Presentes: ${presentes.length}
+${presentes.join('\n') || 'Nenhum'}
+
+Ausentes: ${ausentes.length}
+${ausentes.join('\n') || 'Nenhum'}
+      `.trim();
+
+      alert(mensagem);
+
+      // OPCIONAL: Salvar no Firebase
+      // const chamadaId = Date.now().toString();
+      // database.ref(`chamadas/${chamadaId}`).set({
+      //   time: timeKey,
+      //   data: new Date().toISOString(),
+      //   presentes,
+      //   ausentes
+      // });
+    };
+  </script>
+</body>
+</html>

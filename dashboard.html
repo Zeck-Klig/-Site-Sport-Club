@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Águia</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+ <header class="header" role="banner">
+  <!-- Avatar + Nome do Usuário -->
+  <div class="user-profile">
+    <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+      <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+    </a>
+    <span class="user-name" id="userName">Carregando...</span>
+  </div>
+
+  <!-- Navegação -->
+  <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+    <a href="dashboard.html">Jogadores</a>
+    <a href="selecao-times.html" class="nav-chamada">
+      <i class="fas fa-bullhorn"></i> Chamada
+    </a>
+    <a href="staff-list.html">Equipe</a>
+    <a href="index.html">Sobre</a>
+  </nav>
+
+  <!-- Dark Mode -->
+<div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+  <i class="fas fa-moon"></i>
+</div>
+
+  <!-- Botão Sair -->
+  <a href="logout.html" class="logout-btn" aria-label="Sair do sistema">
+    <i class="fas fa-sign-out-alt"></i>
+    <span class="logout-text">Sair</span>
+  </a>
+</header>
+
+  <!-- MAIN -->
+  <main class="dashboard-main">
+    <section class="team-selection">
+      <!-- Botão Titular -->
+      <a href="titular.html" class="titular-btn">Titular</a>
+
+      <div class="bench-section">
+   <br>
+        <div class="subs-grid">
+          <a href="sub13.html" class="sub-btn">Sub-13</a>
+          <a href="sub15.html" class="sub-btn">Sub-15</a>
+          <a href="sub17.html" class="sub-btn">Sub-17</a>
+          <a href="sub20.html" class="sub-btn">Sub-20</a>
+        </div>
+      </div>
+    </section>
+
+   <!-- BOTÃO + (agora é um link!) -->
+  <a href="cadastroJogador.html" class="add-player-btn" title="Cadastrar Novo Jogador">
+    <i class="fas fa-plus"></i>
+  </a>
+
+  <footer class="footer">
+    &copy; 2025 Clube Atlético Águia
+  </footer>
+
+   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Equipe - Águia Sport Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .staff-main { padding: 20px; max-width: 1200px; margin: 0 auto; }
+    .page-title { text-align: center; font-size: 2rem; margin: 30px 0; color: #B63C43; font-weight: 700; }
+
+    .staff-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+      gap: 24px; 
+      padding: 20px 0;
+    }
+    .staff-card { 
+      background: white; 
+      border-radius: 16px; 
+      padding: 20px; 
+      text-align: center; 
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .staff-card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 15px 35px rgba(182,60,67,0.2);
+      border-color: #B63C43;
+    }
+    .staff-card img { 
+      width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 4px solid #f0f0f0;
+    }
+    .staff-card h3 { margin: 10px 0 5px; font-size: 1.1rem; color: #B63C43; font-weight: 700; }
+    .staff-card .cargo { font-weight: 600; color: #333; margin: 8px 0; }
+    .staff-card .email { font-size: 0.9rem; color: #666; }
+    .staff-card .instagram { color: #E4405F; font-weight: 600; }
+
+    /* MODAL */
+    .modal { 
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+      background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; 
+    }
+    .modal-content { 
+      background: white; border-radius: 20px; width: 90%; max-width: 500px; max-height: 90vh; 
+      overflow-y: auto; padding: 30px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .close-modal { 
+      position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; 
+      color: #aaa; transition: 0.3s;
+    }
+    .close-modal:hover { color: #e74c3c; }
+
+    .modal-header { text-align: center; margin-bottom: 25px; }
+    .modal-header img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 5px solid #B63C43; }
+    .modal-header h2 { margin: 15px 0 5px; font-size: 1.8rem; color: #333; }
+
+    .modal-body label { display: block; margin: 15px 0 5px; font-weight: 600; color: #444; }
+    .modal-body input, .modal-body textarea { 
+      width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 12px; 
+      background: #f9f9f9; font-size: 1rem; transition: 0.3s;
+    }
+    .modal-body input:focus { outline: none; border-color: #B63C43; }
+
+    .button-group { text-align: center; margin-top: 25px; }
+    .edit-btn, .save-btn { 
+      padding: 12px 30px; margin: 0 8px; border: none; border-radius: 50px; 
+      font-weight: 700; cursor: pointer; transition: 0.3s;
+    }
+    .edit-btn { background: #1a73e8; color: white; }
+    .save-btn { background: #27ae60; color: white; display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER DINÂMICO (AGORA VISÍVEL E FUNCIONA COM app.js) -->
+  <header class="header">
+    <div class="user-profile">
+      <a href="#" class="user-avatar-link" id="userAvatarLink">
+        <img src="avatar.png" alt="Avatar" class="user-avatar" id="userAvatar">
+      </a>
+      <span class="user-name" id="userName">Carregando...</span>
+    </div>
+    <nav class="nav-menu">
+      <a href="dashboard.html">Jogadores</a>
+      <a href="selecao-times.html">Chamada</a>
+      <a href="pagamentos.html">Pagamentos</a>
+      <a href="staff-list.html" class="active">Equipe</a>
+      <a href="index.html">Sobre</a>
+    </nav>
+    <button class="logout-btn" id="logoutBtn">
+      Sair
+    </button>
+  </header>
+
+  <main class="staff-main">
+    <h1 class="page-title">Nossa Equipe Técnica</h1>
+    <div class="staff-grid" id="staffGrid">
+      <p style="grid-column: 1/-1; text-align: center; color: #777; font-size: 1.1rem;">Carregando equipe...</p>
+    </div>
+  </main>
+
+  <!-- MODAL DETALHES DO STAFF -->
+  <div class="modal" id="staffModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">×</span>
+      <div class="modal-header">
+        <img id="modalPhoto" src="avatar.png" alt="Foto">
+        <h2 id="modalNome">Nome</h2>
+        <p style="color:#B63C43; font-weight:600;" id="modalCargo">Cargo</p>
+      </div>
+      <div class="modal-body">
+        <label>Nome Completo</label>
+        <input type="text" id="modalNomeInput" readonly>
+        
+        <label>E-mail</label>
+        <input type="email" id="modalEmail" readonly>
+        
+        <label>Data de Nascimento</label>
+        <input type="text" id="modalNascimento" readonly>
+        
+        <label>Telefone</label>
+        <input type="tel" id="modalTelefone" readonly>
+        
+        <label>Instagram</label>
+        <input type="text" id="modalInstagram" readonly>
+      </div>
+      <div class="button-group">
+        <button class="edit-btn" id="editBtn">Editar Dados</button>
+        <button class="save-btn" id="saveBtn">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2025 Clube Atlético Águia
+  </footer>
+
+  <!-- Firebase + app.js -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // === CARREGA TODOS OS STAFF DO FIREBASE ===
+    const staffGrid = document.getElementById('staffGrid');
+    const modal = document.getElementById('staffModal');
+    const closeModal = document.getElementById('closeModal');
+
+    let currentStaffId = null;
+    let isAdmin = false;
+
+    // Função para carregar a equipe
+    window.carregarEquipe = async () => {
+      staffGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #777;">Carregando equipe técnica...</p>';
+
+      try {
+        const snap = await db.ref('staff').once('value');
+        const staffData = snap.val();
+
+        if (!staffData || Object.keys(staffData).length === 0) {
+          staffGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999; font-size: 1.2rem;">Nenhum membro da equipe cadastrado ainda.</p>';
+          return;
+        }
+
+        staffGrid.innerHTML = '';
+        Object.entries(staffData).forEach(([uid, dados]) => {
+          const card = document.createElement('div');
+          card.className = 'staff-card';
+          card.innerHTML = `
+            <img src="${dados.foto || 'avatar.png'}" alt="${dados.nome}" onerror="this.src='avatar.png'">
+            <h3>${dados.cargo || 'Equipe'}</h3>
+            <div class="cargo">${dados.nome || 'Nome não informado'}</div>
+            <div class="email">${dados.email || 'sem@email.com'}</div>
+            ${dados.instagram ? `<div class="instagram">@${dados.instagram.replace('@','')}</div>` : ''}
+          `;
+          card.onclick = () => abrirModal(uid, dados);
+          staffGrid.appendChild(card);
+        });
+      } catch (err) {
+        staffGrid.innerHTML = '<p style="color: red; text-align: center;">Erro ao carregar equipe.</p>';
+        console.error(err);
+      }
+    };
+
+    // Abre modal com dados
+    function abrirModal(uid, dados) {
+      currentStaffId = uid;
+      document.getElementById('modalPhoto').src = dados.foto || 'avatar.png';
+      document.getElementById('modalNome').textContent = dados.nome || 'Sem nome';
+      document.getElementById('modalCargo').textContent = dados.cargo || 'Cargo não informado';
+      document.getElementById('modalNomeInput').value = dados.nome || '';
+      document.getElementById('modalEmail').value = dados.email || '';
+      document.getElementById('modalNascimento').value = dados.nascimento ? new Date(dados.nascimento).toLocaleDateString('pt-BR') : '';
+      document.getElementById('modalTelefone').value = dados.telefone || '';
+      document.getElementById('modalInstagram').value = dados.instagram || '';
+
+      // Só admin pode editar
+      const editBtn = document.getElementById('editBtn');
+      const saveBtn = document.getElementById('saveBtn');
+      if (isAdmin) {
+        editBtn.style.display = 'inline-block';
+      } else {
+        editBtn.style.display = 'none';
+        saveBtn.style.display = 'none';
+      }
+
+      modal.style.display = 'flex';
+    }
+
+    // Botão editar
+    document.getElementById('editBtn').onclick = () => {
+      document.querySelectorAll('#staffModal input').forEach(i => i.removeAttribute('readonly'));
+      document.getElementById('editBtn').style.display = 'none';
+      document.getElementById('saveBtn').style.display = 'inline-block';
+    };
+
+    // Botão salvar
+    document.getElementById('saveBtn').onclick = async () => {
+      const updates = {
+        nome: document.getElementById('modalNomeInput').value,
+        email: document.getElementById('modalEmail').value,
+        nascimento: document.getElementById('modalNascimento').value,
+        telefone: document.getElementById('modalTelefone').value,
+        instagram: document.getElementById('modalInstagram').value,
+        cargo: document.getElementById('modalCargo').textContent
+      };
+
+      try {
+        await db.ref(`staff/${currentStaffId}`).update(updates);
+        alert("Dados atualizados com sucesso!");
+        modal.style.display = 'none';
+        carregarEquipe();
+      } catch (err) {
+        alert("Erro ao salvar: " + err.message);
+      }
+    };
+
+    // Fechar modal
+    closeModal.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+    // Verifica se é admin (usando o app.js)
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        const snap = await db.ref(`staff/${user.uid}`).once('value');
+        if (snap.exists()) {
+          const dados = snap.val();
+          isAdmin = ['administrador', 'presidente', 'coordenador', 'desenvolvedor'].includes(dados.cargo?.toLowerCase());
+        }
+      }
+      carregarEquipe(); // Carrega a equipe após verificar permissão
+    });
+  </script>
+</body>
+</html>

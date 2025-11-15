@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfil do Jogador - Águia Sport Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Estilo para edição */
+    .profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #B63C43;
+      margin: 20px auto;
+      display: block;
+    }
+
+    .info-section {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 16px;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .info-section p {
+      display: flex;
+      flex-direction: column;
+      margin: 12px 0;
+      font-size: 1rem;
+    }
+
+    .info-section strong {
+      color: #1C2437;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .editable {
+      padding: 8px 12px;
+      border: 2px solid #E0E0E0;
+      border-radius: 8px;
+      background: #f9f9f9;
+      color: #666;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .editable:focus {
+      outline: none;
+      border-color: #B63C43;
+      background: #fff;
+    }
+
+    .editable.wide {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      background: #E0E0E0;
+      color: #1C2437;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active {
+      background: #B63C43;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .edit-btn, .save-btn {
+      padding: 12px 32px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .edit-btn {
+      background: #B63C43;
+      color: white;
+    }
+
+    .save-btn {
+      background: #27ae60;
+      color: white;
+    }
+
+    .edit-btn:hover { background: #9e2f35; }
+    .save-btn:hover { background: #219653; }
+
+    .loading {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+      padding: 40px;
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="user-profile">
+      <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+        <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+      </a>
+      <span class="user-name" id="userName">Carregando...</span>
+    </div>
+
+    <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+      <a href="dashboard.html">Jogadores</a>
+      <a href="selecao-times.html" class="nav-chamada">Chamada</a>
+      <a href="staff-list.html">Equipe</a>
+      <a href="index.html">Sobre</a>
+    </nav>
+
+    <div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+      <i class="fas fa-moon"></i>
+    </div>
+
+    <a href="#" class="logout-btn" aria-label="Sair do sistema">
+      <i class="fas fa-sign-out-alt"></i>
+      <span class="logout-text">Sair</span>
+    </a>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="profile-container-player">
+    <div id="playerContent" class="loading">Carregando perfil...</div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Águia Sport Club. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+
+  <!-- SCRIPT ESPECÍFICO DO PERFIL -->
+  <script>
+    const urlParams = new URLSearchParams(location.search);
+    const playerId = urlParams.get('id');
+    if (!playerId) {
+      document.getElementById('playerContent').innerHTML = '<p style="text-align:center;color:#e74c3c;">ID do jogador não encontrado.</p>';
+      document.title = 'Erro - Águia Sport Club';
+    }
+
+    let jogador = null;
+    let timeKey = '';
+
+    // === CARREGAR JOGADOR DO FIREBASE ===
+    database.ref('atletas').once('value').then(snap => {
+      const todos = snap.val() || {};
+      for (const time in todos) {
+        if (todos[time][playerId]) {
+          jogador = { ...todos[time][playerId], id: playerId };
+          timeKey = time;
+          break;
+        }
+      }
+
+      if (!jogador) {
+        document.getElementById('playerContent').innerHTML = '<p style="text-align:center;color:#e74c3c;">Jogador não encontrado.</p>';
+        return;
+      }
+
+      renderizarPerfil();
+    }).catch(err => {
+      console.error(err);
+      alert('Erro ao carregar perfil: ' + err.message);
+    });
+
+    // === RENDERIZAR PERFIL ===
+    function renderizarPerfil() {
+      const idade = new Date().getFullYear() - new Date(jogador.nascimento).getFullYear();
+
+      document.getElementById('playerContent').innerHTML = `
+        <img src="${jogador.foto || 'default-avatar.png'}" alt="${jogador.nome}" class="profile-img" onerror="this.src='default-avatar.png'">
+
+        <section class="info-section">
+          <h2>Informações Pessoais</h2>
+          <p><strong>Nome completo:</strong> <input type="text" value="${jogador.nome}" readonly class="editable" id="edit-nome"></p>
+          <p><strong>Idade:</strong> <input type="text" value="${idade} anos" readonly class="editable" id="edit-idade"></p>
+          <p><strong>Data de nascimento:</strong> <input type="text" value="${formatarData(jogador.nascimento)}" readonly class="editable" id="edit-nascimento"></p>
+          <p><strong>Posição:</strong> <input type="text" value="${jogador.posicao}" readonly class="editable" id="edit-posicao"></p>
+        </section>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="stats">Estatísticas</button>
+          <button class="tab-btn" data-tab="history">Histórico</button>
+          <button class="tab-btn" data-tab="technical">Técnico</button>
+          <button class="tab-btn" data-tab="psychological">Psicológico</button>
+        </div>
+
+        <div id="stats" class="tab-content active">
+          <h2>Estatísticas (2025)</h2>
+          <textarea readonly class="editable wide" id="edit-stats">${jogador.stats || 'Jogos: 0 | Minutos: 0 | Gols: 0 | Assistências: 0'}</textarea>
+        </div>
+
+        <div id="history" class="tab-content">
+          <h2>Histórico</h2>
+          <textarea readonly class="editable wide" id="edit-history">${jogador.history || ''}</textarea>
+        </div>
+
+        <div id="technical" class="tab-content">
+          <h2>Técnico</h2>
+          <textarea readonly class="editable wide" id="edit-technical">${jogador.technical || ''}</textarea>
+        </div>
+
+        <div id="psychological" class="tab-content">
+          <h2>Psicológico</h2>
+          <textarea readonly class="editable wide" id="edit-psychological">${jogador.psychological || ''}</textarea>
+        </div>
+
+        <div class="button-group">
+          <button class="edit-btn" id="editBtn">Editar</button>
+          <button class="save-btn" id="saveBtn" style="display: none;">Salvar</button>
+        </div>
+      `;
+
+      document.title = `${jogador.nome} - Águia Sport Club`;
+
+      // Abas
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      // Editar
+      document.getElementById('editBtn').addEventListener('click', () => {
+        document.querySelectorAll('.editable').forEach(el => {
+          el.removeAttribute('readonly');
+          el.style.background = '#fff';
+          el.style.borderColor = '#B63C43';
+        });
+        document.getElementById('editBtn').style.display = 'none';
+        document.getElementById('saveBtn').style.display = 'inline-block';
+      });
+
+      // Salvar
+      document.getElementById('saveBtn').addEventListener('click', () => {
+        const updates = {
+          nome: document.getElementById('edit-nome').value.trim(),
+          nascimento: document.getElementById('edit-nascimento').value,
+          posicao: document.getElementById('edit-posicao').value.trim(),
+          stats: document.getElementById('edit-stats').value.trim(),
+          history: document.getElementById('edit-history').value.trim(),
+          technical: document.getElementById('edit-technical').value.trim(),
+          psychological: document.getElementById('edit-psychological').value.trim()
+        };
+
+        // Validação básica
+        if (!updates.nome || !updates.posicao) {
+          alert('Nome e posição são obrigatórios.');
+          return;
+        }
+
+        database.ref(`atletas/${timeKey}/${playerId}`).update(updates)
+          .then(() => {
+            alert('Perfil atualizado com sucesso!');
+            document.querySelectorAll('.editable').forEach(el => {
+              el.setAttribute('readonly', true);
+              el.style.background = '#f9f9f9';
+              el.style.borderColor = '#E0E0E0';
+            });
+            document.getElementById('editBtn').style.display = 'inline-block';
+            document.getElementById('saveBtn').style.display = 'none';
+          })
+          .catch(err => {
+            console.error(err);
+            alert('Erro ao salvar: ' + err.message);
+          });
+      });
+    }
+
+    // === FUNÇÃO AUXILIAR ===
+    function formatarData(data) {
+      const d = new Date(data);
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    }
+  </script>
+</body>
+</html>

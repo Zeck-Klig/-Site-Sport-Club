@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seleção de Times - Águia</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+  <!-- Avatar + Nome do Usuário -->
+  <div class="user-profile">
+    <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+      <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+    </a>
+    <span class="user-name" id="userName">Carregando...</span>
+  </div>
+
+  <!-- Navegação -->
+  <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+    <a href="dashboard.html">Jogadores</a>
+    <a href="selecao-times.html" class="nav-chamada">
+      <i class="fas fa-bullhorn"></i> Chamada
+    </a>
+    <a href="staff-list.html">Equipe</a>
+    <a href="index.html">Sobre</a>
+  </nav>
+
+  <!-- Dark Mode -->
+<div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+  <i class="fas fa-moon"></i>
+</div>
+
+  <!-- Botão Sair -->
+  <a href="logout.html" class="logout-btn" aria-label="Sair do sistema">
+    <i class="fas fa-sign-out-alt"></i>
+    <span class="logout-text">Sair</span>
+  </a>
+</header>
+
+  <!-- MAIN -->
+  <main class="dashboard-main">
+    <section class="team-selection" style="max-width: 700px; margin: 0 auto;">
+      <h1 style="color: #1C2437; margin-bottom: 30px; font-size: 2rem;">Lista de Chamada</h1>
+      <p style="color: #666; margin-bottom: 30px; text-align: center;">Selecione o time para iniciar a chamada</p>
+
+      <div style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <a href="chamada.html?time=titular" class="titular-btn" style="text-align: center; font-size: 1.4rem; padding: 20px;">
+          Titular
+        </a>
+        <a href="chamada.html?time=sub13" class="sub-btn" style="font-size: 1.3rem; padding: 18px;">Sub-13</a>
+        <a href="chamada.html?time=sub15" class="sub-btn" style="font-size: 1.3rem; padding: 18px;">Sub-15</a>
+        <a href="chamada.html?time=sub17" class="sub-btn" style="font-size: 1.3rem; padding: 18px;">Sub-17</a>
+        <a href="chamada.html?time=sub20" class="sub-btn" style="font-size: 1.3rem; padding: 18px;">Sub-20</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 Águia Sport Club</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Águia Sport Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { 
+      margin:0; padding:0; height:100vh; 
+      background: linear-gradient(135deg, #B63C43, #9e2f35);
+      font-family: 'Montserrat', sans-serif;
+      display:flex; justify-content:center; align-items:center;
+    }
+    .box {
+      background:white; color:#333; padding:40px; border-radius:20px;
+      width:90%; max-width:400px; text-align:center;
+      box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    }
+    .logo { width:110px; margin-bottom:20px; }
+    h1 { color:#B63C43; margin:0 0 30px; font-size:2rem; }
+    input {
+      width:100%; padding:14px; margin:10px 0; border:2px solid #ddd;
+      border-radius:50px; font-size:1rem; box-sizing:border-box;
+    }
+    input:focus { outline:none; border-color:#B63C43; }
+    button {
+      background:#B63C43; color:white; border:none; padding:14px 40px;
+      border-radius:50px; font-weight:700; cursor:pointer; width:100%; margin:15px 0;
+      font-size:1.1rem;
+    }
+    button:hover { background:#9e2f35; }
+    .google { background:#fff; color:#333; border:2px solid #ddd; }
+    .google:hover { background:#f8f8f8; }
+    .error { color:#e74c3c; margin:15px 0; font-weight:600; min-height:24px; }
+    a { color:#B63C43; text-decoration:none; font-weight:600; }
+    a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <img src="logo.png" alt="Águia" class="logo">
+    <h1>Login</h1>
+
+    <input type="email" id="email" placeholder="E-mail" required>
+    <input type="password" id="senha" placeholder="Senha" required>
+
+    <button id="btnLogin">Entrar</button>
+    <button class="google" id="btnGoogle">Login com Google</button>
+
+    <div class="error" id="erro"></div>
+
+    <div style="margin-top:20px;">
+      <a href="recuperar-senha.html">Esqueceu a senha?</a><br><br>
+      <a href="signup.html">Não tem conta? Cadastre-se</a>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <script>
+    // CONFIGURAÇÃO 100% CORRETA DO SEU PROJETO
+    const firebaseConfig = {
+      apiKey: "AIzaSyDOBPL9fkSQST6-XaXGPLdtz_LWWhU7d0w",
+      authDomain: "sport-club-1b9e5.firebaseapp.com",
+      databaseURL: "https://sport-club-1b9e5-default-rtdb.firebaseio.com",
+      projectId: "sport-club-1b9e5",
+      storageBucket: "sport-club-1b9e5.firebasestorage.app",
+      messagingSenderId: "854453548372",
+      appId: "1:854453548372:web:3d33cd08ebfdcc852b84c1"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    const erroEl = document.getElementById('erro');
+    const btnLogin = document.getElementById('btnLogin');
+    const btnGoogle = document.getElementById('btnGoogle');
+
+    // FUNÇÃO DE ERRO SIMPLES
+    function erro(msg) {
+      erroEl.textContent = msg;
+      erroEl.style.display = 'block';
+    }
+    function limparErro() {
+      erroEl.style.display = 'none';
+    }
+
+    // LOGIN COM EMAIL E SENHA
+    btnLogin.onclick = async () => {
+      limparErro();
+      const email = document.getElementById('email').value.trim();
+      const senha = document.getElementById('senha').value;
+
+      if (!email || !senha) return erro("Preencha e-mail e senha");
+
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Entrando...";
+
+      try {
+        const cred = await auth.signInWithEmailAndPassword(email, senha);
+        const user = cred.user;
+
+        // VERIFICA SE É STAFF OU ATLETA (ACEITA OS DOIS!)
+        const staffSnap = await db.ref(`staff/${user.uid}`).once('value');
+        if (staffSnap.exists()) {
+          location.href = "dashboard.html";
+          return;
+        }
+
+        // Procura em TODAS as categorias de atletas
+        const atletasSnap = await db.ref('atletas').once('value');
+        let encontrado = false;
+        atletasSnap.forEach(cat => {
+          const jogadores = cat.val() || {};
+          Object.values(jogadores).forEach(j => {
+            if (j.uid === user.uid) encontrado = true;
+          });
+        });
+
+        if (encontrado) {
+          location.href = "dashboard.html";
+        } else {
+          await auth.signOut();
+          erro("Esta conta não tem acesso ao sistema.");
+        }
+      } catch (e) {
+        console.error(e);
+        if (e.code === "auth/user-not-found" || e.code === "auth/wrong-password") {
+          erro("E-mail ou senha incorretos");
+        } else if (e.code === "auth/invalid-email") {
+          erro("E-mail inválido");
+        } else {
+          erro("Erro: " + e.message);
+        }
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Entrar";
+      }
+    };
+
+    // LOGIN COM GOOGLE
+    btnGoogle.onclick = async () => {
+      limparErro();
+      btnGoogle.disabled = true;
+      btnGoogle.textContent = "Carregando...";
+
+      try {
+        const result = await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+        const user = result.user;
+
+        // Mesmo processo de verificação
+        const staffSnap = await db.ref(`staff/${user.uid}`).once('value');
+        if (staffSnap.exists()) {
+          location.href = "dashboard.html";
+          return;
+        }
+
+        const atletasSnap = await db.ref('atletas').once('value');
+        let encontrado = false;
+        atletasSnap.forEach(cat => {
+          const jogadores = cat.val() || {};
+          Object.values(jogadores).forEach(j => {
+            if (j.uid === user.uid) encontrado = true;
+          });
+        });
+
+        if (encontrado) {
+          location.href = "dashboard.html";
+        } else {
+          await auth.signOut();
+          erro("Conta Google não autorizada");
+        }
+      } catch (e) {
+        erro("Erro no Google: " + e.message);
+      } finally {
+        btnGoogle.disabled = false;
+        btnGoogle.textContent = "Login com Google";
+      }
+    };
+
+    // SE JÁ TIVER LOGADO → VAI DIRETO PRO DASHBOARD
+    auth.onAuthStateChanged(async (user) => {
+      if (user && location.pathname.includes('login.html')) {
+        // Só deixa passar se for staff ou atleta
+        const staff = await db.ref(`staff/${user.uid}`).once('value');
+        if (staff.exists()) {
+          location.replace('dashboard.html');
+          return;
+        }
+
+        const snap = await db.ref('atletas').once('value');
+        let ok = false;
+        snap.forEach(cat => {
+          const jogadores = cat.val() || {};
+          Object.values(jogadores).forEach(j => {
+            if (j.uid === user.uid) ok = true;
+          });
+        });
+
+        if (ok) location.replace('dashboard.html');
+        else auth.signOut();
+      }
+    });
+  </script>
+</body>
+</html>

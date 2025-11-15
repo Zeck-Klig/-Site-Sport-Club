@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Águia Sport Club - Cadastro</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .error-message { color: #e74c3c; font-size: 0.9rem; margin-top: 8px; text-align: center; }
+    .success-message { color: #27ae60; font-size: 0.9rem; margin-top: 8px; text-align: center; }
+    .loading { opacity: 0.6; pointer-events: none; }
+    .photo-preview { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-top: 10px; display: none; }
+    .input-group { margin-bottom: 15px; position: relative; }
+    .upload-btn { margin-top: 5px; font-size: 0.9rem; }
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #666;
+      font-size: 1.1rem;
+    }
+    .password-toggle:hover { color: #1a73e8; }
+    .input-with-icon { padding-right: 40px; }
+  </style>
+</head>
+<body class="signup-body">
+
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+
+  <div class="signup-container">
+    <div class="logo-section">
+      <img src="logo.png" alt="Águia Sport Club Logo" class="club-logo">
+    </div>
+    <div class="form-section">
+      <h1>Cadastro de Profissional</h1>
+      <p class="already-registered">Já tem conta? <a href="login.html" class="register-link">Faça login</a></p>
+
+      <form id="signupForm">
+        <!-- Foto -->
+        <div class="input-group">
+          <label>Foto de Perfil</label>
+          <input type="file" id="photoInput" accept="image/*" class="upload-btn">
+          <img id="photoPreview" class="photo-preview" alt="Pré-visualização">
+        </div>
+
+        <!-- Nome -->
+        <div class="input-group">
+          <label for="name">Nome Completo</label>
+          <input type="text" id="name" placeholder="Digite seu nome" required>
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="seu@email.com" required>
+        </div>
+
+        <!-- Senha -->
+        <div class="input-group">
+          <label for="password">Senha</label>
+          <div style="position: relative;">
+            <input type="password" id="password" class="input-with-icon" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+          </div>
+        </div>
+
+        <!-- Confirmar Senha -->
+        <div class="input-group">
+          <label for="confirmPassword">Confirmar Senha</label>
+          <div style="position: relative;">
+            <input type="password" id="confirmPassword" class="input-with-icon" placeholder="Repita a senha" required>
+            <i class="fas fa-eye password-toggle" id="toggleConfirm"></i>
+          </div>
+          <small id="passwordMatch" style="color: #e74c3c; font-size: 0.8rem; display: none;">As senhas não coincidem.</small>
+        </div>
+
+        <!-- Data de Nascimento -->
+        <div class="input-group">
+          <label for="birthdate">Data de Nascimento</label>
+          <input type="date" id="birthdate" required>
+        </div>
+
+        <!-- Cargo -->
+        <div class="input-group">
+          <label for="cargo">Cargo</label>
+          <select id="cargo" required>
+            <option value="">Selecione o cargo</option>
+            <option value="Técnico Principal">Técnico Principal</option>
+            <option value="Auxiliar Técnico">Auxiliar Técnico</option>
+            <option value="Preparador Físico">Preparador Físico</option>
+            <option value="Fisioterapeuta">Fisioterapeuta</option>
+            <option value="Nutricionista">Nutricionista</option>
+            <option value="Psicólogo Esportivo">Psicólogo Esportivo</option>
+            <option value="Analista de Desempenho">Analista de Desempenho</option>
+            <option value="Coordenador de Base">Coordenador de Base</option>
+            <option value="Diretor de Futebol">Diretor de Futebol</option>
+            <option value="Administrador">Administrador</option>
+          </select>
+        </div>
+
+        <!-- Telefone -->
+        <div class="input-group">
+          <label for="phone">Telefone</label>
+          <input type="tel" id="phone" placeholder="(11) 98765-4321" pattern="\(\d{2}\) \d{5}-\d{4}" required>
+          <small>Formato: (11) 98765-4321</small>
+        </div>
+
+        <div id="message"></div>
+
+        <button type="submit" class="submit-btn-sig" id="submitBtn">
+          <span class="btn-text">Cadastrar</span>
+          <span class="btn-loading" style="display:none">Cadastrando...</span>
+        </button>
+      </form>
+
+      <br>
+      <button type="button" class="google-btn" id="googleSignUp" title="Cadastrar com Google">
+        <i class="fab fa-google"></i>
+      </button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 Águia Sport Club. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+
+  <script>
+    // === CONFIGURAÇÃO DO FIREBASE ===
+    const firebaseConfig = {
+  apiKey: "AIzaSyDOBPL9fkSQST6-XaXGPLdtz_LWWhU7d0w",
+  authDomain: "sport-club-1b9e5.firebaseapp.com",
+  databaseURL: "https://sport-club-1b9e5-default-rtdb.firebaseio.com",
+  projectId: "sport-club-1b9e5",
+  storageBucket: "sport-club-1b9e5.firebasestorage.app",
+  messagingSenderId: "854453548372",
+  appId: "1:854453548372:web:3d33cd08ebfdcc852b84c1",
+  measurementId: "G-QV34JTLDR7"
+};
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+    const storage = firebase.storage();
+
+    const form = document.getElementById('signupForm');
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+    const message = document.getElementById('message');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoading = submitBtn.querySelector('.btn-loading');
+
+    // === ELEMENTOS DE SENHA ===
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    const togglePassword = document.getElementById('togglePassword');
+    const toggleConfirm = document.getElementById('toggleConfirm');
+    const passwordMatch = document.getElementById('passwordMatch');
+
+    // === VISUALIZAR SENHA ===
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      togglePassword.classList.toggle('fa-eye-slash');
+    });
+
+    toggleConfirm.addEventListener('click', () => {
+      const type = confirmInput.type === 'password' ? 'text' : 'password';
+      confirmInput.type = type;
+      toggleConfirm.classList.toggle('fa-eye-slash');
+    });
+
+    // === VERIFICAÇÃO EM TEMPO REAL ===
+    confirmInput.addEventListener('input', () => {
+      if (confirmInput.value === '') {
+        passwordMatch.style.display = 'none';
+        return;
+      }
+      if (passwordInput.value !== confirmInput.value) {
+        passwordMatch.style.display = 'block';
+      } else {
+        passwordMatch.style.display = 'none';
+      }
+    });
+
+    // === PRÉ-VISUALIZAÇÃO DA FOTO ===
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photoPreview.src = ev.target.result;
+          photoPreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // === MENSAGENS ===
+    function showMessage(text, type = 'error') {
+      message.textContent = text;
+      message.className = type === 'success' ? 'success-message' : 'error-message';
+    }
+
+    function hideMessage() {
+      message.textContent = '';
+    }
+
+    // === CADASTRO COM EMAIL E SENHA ===
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessage();
+
+      const nome = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const senha = passwordInput.value;
+      const confirmSenha = confirmInput.value;
+      const nascimento = document.getElementById('birthdate').value;
+      const cargo = document.getElementById('cargo').value;
+      const telefone = document.getElementById('phone').value.trim();
+      const fotoFile = photoInput.files[0];
+
+      // Validações
+      if (!nome || !email || !senha || !confirmSenha || !nascimento || !cargo || !telefone) {
+        showMessage('Preencha todos os campos obrigatórios.');
+        return;
+      }
+
+      if (senha !== confirmSenha) {
+        showMessage('As senhas não coincidem.');
+        return;
+      }
+
+      if (senha.length < 6) {
+        showMessage('A senha deve ter pelo menos 6 caracteres.');
+        return;
+      }
+
+      if (!/^\(\d{2}\) \d{5}-\d{4}$/.test(telefone)) {
+        showMessage('Telefone inválido. Use: (11) 98765-4321');
+        return;
+      }
+
+      submitBtn.classList.add('loading');
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline';
+
+      try {
+        const userCredential = await auth.createUserWithEmailAndPassword(email, senha);
+        const user = userCredential.user;
+        const uid = user.uid;
+
+        let fotoURL = `https://ui-avatars.com/api/?name=${encodeURIComponent(nome)}&background=1a73e8&color=fff&size=150`;
+        if (fotoFile) {
+          const storageRef = storage.ref(`staff_photos/${uid}.jpg`);
+          const uploadTask = await storageRef.put(fotoFile);
+          fotoURL = await uploadTask.ref.getDownloadURL();
+        }
+
+        await db.ref(`staff/${uid}`).set({
+          id: uid,
+          nome: nome,
+          email: email,
+          nascimento: nascimento,
+          cargo: cargo,
+          telefone: telefone,
+          foto: fotoURL,
+          uid: uid
+        });
+
+        showMessage('Cadastro realizado com sucesso!', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+
+      } catch (error) {
+        console.error("Erro:", error);
+        let msg = 'Erro ao cadastrar.';
+        switch (error.code) {
+          case 'auth/email-already-in-use':
+            msg = 'Este email já está cadastrado.';
+            break;
+          case 'auth/weak-password':
+            msg = 'Senha muito fraca.';
+            break;
+          case 'auth/invalid-email':
+            msg = 'Email inválido.';
+            break;
+          default:
+            msg = error.message;
+        }
+        showMessage(msg);
+      } finally {
+        submitBtn.classList.remove('loading');
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+      }
+    });
+
+    // === CADASTRO COM GOOGLE ===
+    document.getElementById('googleSignUp').addEventListener('click', async () => {
+      hideMessage();
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.addScope('email profile');
+
+      try {
+        const result = await auth.signInWithPopup(provider);
+        const user = result.user;
+        const uid = user.uid;
+
+        const snap = await db.ref(`staff/${uid}`).once('value');
+        if (snap.exists()) {
+          window.location.href = 'dashboard.html';
+          return;
+        }
+
+        await db.ref(`staff/${uid}`).set({
+          id: uid,
+          nome: user.displayName || 'Profissional',
+          email: user.email,
+          nascimento: '',
+          cargo: 'Profissional',
+          telefone: user.phoneNumber || '',
+          foto: user.photoURL || `https://ui-avatars.com/api/?name=${user.displayName}&background=1a73e8&color=fff`,
+          uid: uid
+        });
+
+        window.location.href = 'dashboard.html';
+      } catch (error) {
+        showMessage('Erro com Google: ' + error.message);
+      }
+    });
+
+    // === REDIRECIONA SE JÁ LOGADO ===
+    auth.onAuthStateChanged((user) => {
+      if (user && window.location.pathname.includes('signup.html')) {
+        db.ref(`staff/${user.uid}`).once('value').then(snap => {
+          if (snap.exists()) {
+            window.location.href = 'dashboard.html';
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

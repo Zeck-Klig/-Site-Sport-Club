@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pagamentos - Sport Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --accent: #B63C43;
+      --success: #28a745;
+      --pending: #ffc107;
+      --paid: #d4edda;
+    }
+    body { font-family: 'Montserrat', sans-serif; background: #f8f9fa; margin: 0; padding: 0; }
+
+    /* GAMBIARRA DISCRETA (só você vê) */
+    .dev-mode {
+      position: fixed; top: 10px; right: 10px; z-index: 9999; background: rgba(0,0,0,0.85); padding: 10px 16px; border-radius: 50px; color: white; font-size: 0.85rem; display: flex; gap: 10px; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .dev-btn { background: #444; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 0.8rem; transition: 0.3s; }
+    .dev-btn.active { background: var(--accent); }
+
+    .pagamentos-main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+    .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 30px; }
+
+    .header-fatura {
+      background: linear-gradient(135deg, var(--accent), #9e2f35);
+      color: white; padding: 35px 20px; text-align: center;
+    }
+    .header-fatura h1 { margin: 0; font-size: 2rem; font-weight: 700; }
+    .status-badge { display: inline-block; margin-top: 12px; padding: 12px 30px; border-radius: 50px; background: rgba(255,255,255,0.25); font-weight: 600; font-size: 1.1rem; }
+
+    .pix-area {
+      text-align: center; padding: 35px 20px; background: #f8fff9;
+    }
+    #qrcode { margin: 20px auto; padding: 15px; background: white; border-radius: 16px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .pix-key { font-family: monospace; background: #eee; padding: 14px; border-radius: 12px; margin: 15px auto; max-width: 90%; word-break: break-all; font-size: 1rem; }
+    .copy-btn { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+    .copy-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(182,60,67,0.4); }
+
+    .meses-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; padding: 30px;
+    }
+    .mes-item {
+      background: #f8f9fa; padding: 18px; border-radius: 16px; text-align: center; border: 2px solid transparent; transition: all 0.3s;
+    }
+    .mes-item.pago { background: #d4edda; border-color: var(--success); }
+    .mes-item.pendente { border-color: var(--pending); }
+    .mes-item.atual { border: 3px solid var(--accent); transform: scale(1.05); box-shadow: 0 6px 20px rgba(182,60,67,0.2); }
+
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .admin-table th, .admin-table td { padding: 16px; text-align: left; border-bottom: 1px solid #eee; }
+    .admin-table th { background: #f1f1f1; font-weight: 600; color: #333; }
+    .pago-sim { color: var(--success); font-weight: 600; }
+    .pago-nao { color: #dc3545; font-weight: 600; }
+
+    .toggle { width: 56px; height: 32px; background: #ccc; border-radius: 50px; position: relative; cursor: pointer; transition: 0.3s; }
+    .toggle::after { content: ''; position: absolute; width: 28px; height: 28px; background: white; border-radius: 50%; top: 2px; left: 2px; transition: 0.3s; }
+    .toggle.pago { background: var(--success); }
+    .toggle.pago::after { left: 26px; }
+  </style>
+</head>
+<body>
+
+ <!-- HEADER -->
+ <header class="header" role="banner">
+  <div class="user-profile">
+    <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+      <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+    </a>
+    <span class="user-name" id="userName">Carregando...</span>
+  </div>
+
+  <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+    <a href="dashboard.html">Jogadores</a>
+    <a href="selecao-times.html" class="nav-chamada">
+      <i class="fas fa-bullhorn"></i> Chamada
+    </a>
+    <a href="pagamentos.html" class="nav-pagamento">
+      <i class="fas fa-wallet"></i> Pagamentos
+    </a>
+    <a href="staff-list.html">Equipe</a>
+    <a href="index.html">Sobre</a>
+  </nav>
+
+
+  <div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+    <i class="fas fa-moon"></i>
+  </div>
+
+  <a href="#" class="logout-btn" aria-label="Sair do sistema">
+    <i class="fas fa-sign-out-alt"></i>
+    <span class="logout-text">Sair</span>
+  </a>
+</header>
+
+  <main class="pagamentos-main">
+
+    <!-- MODO ATLETA -->
+    <div id="modoAtletaView">
+      <div class="card">
+        <div class="header-fatura">
+          <h1 id="nomeAtleta">Mensalidade</h1>
+          <div class="status-badge" id="statusAtual">Pendente</div>
+        </div>
+
+        <div class="pix-area">
+          <h3>Pagar com Pix</h3>
+          <p style="font-size:1.1rem; margin:10px 0;">Valor da mensalidade: <strong>R$ 120,00</strong></p>
+          <div id="qrcode"></div>
+          <div class="pix-key" id="chavePix">carlos.aguia@sportclub.com.br</div>
+          <button class="copy-btn" onclick="copiarPix()">Copiar Chave Pix</button>
+          <p style="margin-top:18px; color:#555; font-size:0.95rem;">
+            Após o pagamento, aguarde até 5 minutos para confirmação.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="padding:20px; margin:0; background:#f1f1f1; border-radius:16px 16px 0 0; font-size:1.4rem;">
+          Histórico de Pagamentos
+        </h2>
+        <div class="meses-grid" id="historicoMeses">
+          <p style="grid-column: 1/-1; text-align:center; color:#777;">Carregando...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODO ADMIN -->
+    <div id="modoAdminView" style="display:none;">
+      <div class="card">
+        <h2 style="padding:25px; margin:0; background:#f1f1f1; border-radius:16px 16px 0 0; font-size:1.6rem;">
+          Controle de Pagamentos - <span id="mesAdmin">Novembro 2025</span>
+        </h2>
+        <div style="padding:25px; overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Atleta</th>
+                <th>Posição</th>
+                <th>Status</th>
+                <th>Data</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="listaAdmin"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Sport Club</p>
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDOBPL9fkSQST6-XaXGPLdtz_LWWhU7d0w",
+      authDomain: "sport-club-1b9e5.firebaseapp.com",
+      databaseURL: "https://sport-club-1b9e5-default-rtdb.firebaseio.com",
+      projectId: "sport-club-1b9e5",
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const CHAVE_PIX = "zeckkliglinton@gmail.com"; // ← ALTERE AQUI
+
+    let currentAtleta = null;
+    let todosAtletas = [];
+
+    function gerarQRCode() {
+      document.getElementById('qrcode').innerHTML = "";
+      new QRCode(document.getElementById('qrcode'), {
+        text: CHAVE_PIX,
+        width: 220,
+        height: 220,
+        colorDark: "#000",
+        colorLight: "#fff"
+      });
+      document.getElementById('chavePix').textContent = CHAVE_PIX;
+    }
+
+    function copiarPix() {
+      navigator.clipboard.writeText(CHAVE_PIX).then(() => {
+        alert("Chave Pix copiada com sucesso!");
+      });
+    }
+
+    // MODO ATLETA
+    document.getElementById('devAtleta').onclick = async () => {
+      document.querySelectorAll('.dev-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('devAtleta').classList.add('active');
+      document.getElementById('modoAtletaView').style.display = 'block';
+      document.getElementById('modoAdminView').style.display = 'none';
+
+      try {
+        const snap = await db.ref('atletas/titular/jogador_001').once('value');
+        if (!snap.exists()) throw new Error("Atleta não encontrado");
+        currentAtleta = snap.val();
+        currentAtleta.id = 'jogador_001';
+
+        document.getElementById('userName').textContent = currentAtleta.nome;
+        document.getElementById('userAvatar').src = currentAtleta.foto || 'avatar.png';
+        document.getElementById('nomeAtleta').textContent = `Mensalidade - ${currentAtleta.nome}`;
+
+        gerarQRCode();
+        await carregarHistoricoAtleta();
+      } catch (e) {
+        alert("Erro ao carregar dados do atleta. Verifique o Firebase.");
+        console.error(e);
+      }
+    };
+
+    async function carregarHistoricoAtleta() {
+      const hoje = new Date();
+      const anoAtual = hoje.getFullYear();
+      const mesAtual = hoje.getMonth();
+
+      const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      let html = '';
+
+      for (let ano = 2024; ano <= anoAtual + 1; ano++) {
+        for (let mes = 0; mes < 12; mes++) {
+          if (ano === anoAtual + 1 && mes > mesAtual) break;
+
+          const mesStr = String(mes + 1).padStart(2, '0');
+          const pagoSnap = await db.ref(`pagamentos/${ano}/${mesStr}/${currentAtleta.id}`).once('value');
+          const isPago = pagoSnap.exists();
+          const isAtual = ano === anoAtual && mes === mesAtual;
+
+          const classe = isPago ? 'pago' : (isAtual ? 'atual' : 'pendente');
+
+          html += `<div class="mes-item ${classe}">
+            <div style="font-weight:600;">${meses[mes]} ${ano}</div>
+            <div style="font-size:0.9rem; margin-top:5px;">
+              ${isPago ? 'Pago' : (isAtual ? 'Vence dia 10' : 'Pendente')}
+            </div>
+          </div>`;
+        }
+      }
+
+      document.getElementById('historicoMeses').innerHTML = html;
+
+      const mesStrAtual = String(mesAtual + 1).padStart(2, '0');
+      const pagoAtual = await db.ref(`pagamentos/${anoAtual}/${mesStrAtual}/${currentAtleta.id}`).once('value');
+      const estaPago = pagoAtual.exists();
+      document.getElementById('statusAtual').textContent = estaPago ? 'Paga' : 'Pendente';
+      document.getElementById('statusAtual').style.background = estaPago ? 'rgba(40,167,69,0.4)' : 'rgba(255,193,7,0.4)';
+    }
+
+    // MODO ADMIN
+    document.getElementById('devAdmin').onclick = async () => {
+      document.querySelectorAll('.dev-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('devAdmin').classList.add('active');
+      document.getElementById('modoAtletaView').style.display = 'none';
+      document.getElementById('modoAdminView').style.display = 'block';
+
+      document.getElementById('userName').textContent = 'Administrador';
+      document.getElementById('userAvatar').src = 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?w=400';
+
+      await carregarAdmin();
+    };
+
+    async function carregarAdmin() {
+      const hoje = new Date();
+      const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+      const ano = hoje.getFullYear();
+      document.getElementById('mesAdmin').textContent = hoje.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(' de ', ' ');
+
+      const snap = await db.ref('atletas').once('value');
+      todosAtletas = [];
+      snap.forEach(cat => {
+        const data = cat.val();
+        for (let id in data) {
+          data[id].id = id;
+          todosAtletas.push(data[id]);
+        }
+      });
+
+      const pagosSnap = await db.ref(`pagamentos/${ano}/${mes}`).once('value');
+      const pagos = pagosSnap.val() || {};
+
+      let rows = '';
+      todosAtletas.forEach(a => {
+        const pagoObj = pagos[a.id];
+        const estaPago = !!pagoObj;
+        const dataPago = estaPago && pagoObj.data ? new Date(pagoObj.data).toLocaleDateString('pt-BR') : '—';
+
+        rows += `<tr>
+          <td><strong>${a.nome}</strong></td>
+          <td>${a.posicao || '—'}</td>
+          <td class="${estaPago ? 'pago-sim' : 'pago-nao'}">${estaPago ? 'Pago' : 'Pendente'}</td>
+          <td>${dataPago}</td>
+          <td><div class="toggle ${estaPago ? 'pago' : ''}" onclick="toggleAdmin('${a.id}', ${estaPago}, '${mes}', '${ano}')"></div></td>
+        </tr>`;
+      });
+
+      document.getElementById('listaAdmin').innerHTML = rows || '<tr><td colspan="5" style="text-align:center; color:#777; padding:30px;">Nenhum atleta encontrado</td></tr>';
+    }
+
+    window.toggleAdmin = async (id, pago, mes, ano) => {
+      const ref = `pagamentos/${ano}/${mes}/${id}`;
+      if (pago) {
+        await db.ref(ref).remove();
+      } else {
+        await db.ref(ref).set({ valor: 120, data: new Date().toISOString() });
+      }
+      await carregarAdmin();
+    };
+   
+    firebase.auth().onAuthStateChanged(async user => {
+      if (!user) { window.location.href = 'login.html'; return; }
+      const staffSnap = await db.ref(`staff/${user.uid}`).once('value');
+      if (staffSnap.exists()) {
+        // É admin → mostrar modo admin
+      } else {
+        // É atleta → buscar e mostrar modo atleta
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre - Águia</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <header class="header" role="banner">
+  <!-- Avatar + Nome do Usuário -->
+  <div class="user-profile">
+    <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+      <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+    </a>
+    <span class="user-name" id="userName">Carregando...</span>
+  </div>
+
+  <!-- Navegação -->
+  <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+    <a href="dashboard.html">Jogadores</a>
+    <a href="selecao-times.html" class="nav-chamada">
+      <i class="fas fa-bullhorn"></i> Chamada
+    </a>
+    <a href="staff-list.html">Equipe</a>
+    <a href="index.html">Sobre</a>
+  </nav>
+
+  <!-- Dark Mode -->
+<div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+  <i class="fas fa-moon"></i>
+</div>
+
+  <!-- Botão Sair -->
+  <a href="logout.html" class="logout-btn" aria-label="Sair do sistema">
+    <i class="fas fa-sign-out-alt"></i>
+    <span class="logout-text">Sair</span>
+  </a>
+</header>
+
+  <main class="about-main">
+    <img src="logo.png" alt="Águia" class="club-logo-index">
+    <div class="about-content">
+      <h1>QUEM SOMOS?</h1>
+       <p>O Clube Atlético Águia nasceu da paixão pelo futebol e do desejo de construir algo maior do que um simples time: uma família unida pelo amor ao esporte, pelo respeito ao jogo e pela busca por excelência. Fundado em 2025, o Águia carrega em seu símbolo a força, a visão e a liberdade do animal que o representa — sempre voando alto, buscando o horizonte.</p>
+      <p>Desde os primeiros treinos em campos de terra batida até a conquista de títulos regionais, o Águia se tornou um símbolo de garra e comprometimento. Nossa trajetória vai além das quatro linhas: queremos inspirar jovens atletas, formar caráter e construir uma história de superação e união.</p>
+      <p>Com uma base sólida, categorias de formação e uma torcida apaixonada, seguimos firmes com nossa missão de elevar o nome do Águia, mantendo vivo o lema que nos guia: “Voar alto é acreditar sempre.”</p>
+   
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 Clube Atlético Águia
+  </footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Titular - Águia Sport Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Estilo para seleção e exclusão */
+    .selection-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 15px 0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .select-all {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: #1C2437;
+      cursor: pointer;
+    }
+
+    .select-all input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #B63C43;
+    }
+
+    .btn-delete {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .btn-delete.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .btn-delete:hover {
+      background: #c0392b;
+      transform: translateY(-1px);
+    }
+
+    .player-card {
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .player-card input[type="checkbox"] {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      width: 20px;
+      height: 20px;
+      accent-color: #B63C43;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .player-card.selected {
+      outline: 3px solid #B63C43;
+      transform: scale(0.98);
+    }
+
+    .player-card:hover input[type="checkbox"],
+    .player-card input[type="checkbox"]:focus {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .selection-controls {
+        justify-content: center;
+      }
+      .btn-delete {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="user-profile">
+      <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+        <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+      </a>
+      <span class="user-name" id="userName">Carregando...</span>
+    </div>
+
+    <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+      <a href="dashboard.html">Jogadores</a>
+      <a href="selecao-times.html" class="nav-chamada">Chamada</a>
+      <a href="staff-list.html">Equipe</a>
+      <a href="index.html">Sobre</a>
+    </nav>
+
+    <div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+      <i class="fas fa-moon"></i>
+    </div>
+
+    <a href="#" class="logout-btn" aria-label="Sair do sistema">
+      <i class="fas fa-sign-out-alt"></i>
+      <span class="logout-text">Sair</span>
+    </a>
+  </header>
+
+  <!-- MAIN -->
+  <main class="dashboard-main">
+    <section class="team-header">
+      <h1>Time Titular</h1>
+      <p class="team-subtitle">11 atletas principais</p>
+    </section>
+
+    <!-- CONTROLES DE SELEÇÃO -->
+    <div class="selection-controls">
+      <label class="select-all">
+        <input type="checkbox" id="selectAll">
+        <span>Selecionar todos</span>
+      </label>
+      <button class="btn-delete" id="deleteSelected">
+        Excluir Selecionados
+      </button>
+    </div>
+
+    <div class="players-grid" id="playersGrid">
+      <!-- Jogadores carregados via JS -->
+    </div>
+
+    <div class="no-players" id="noPlayers" style="display: none;">
+      <p>Nenhum jogador cadastrado neste time.</p>
+    </div>
+  </main>
+
+  <!-- BOTÃO ADICIONAR -->
+  <a href="cadastroJogador.html" class="add-player-btn" title="Adicionar Jogador">
+    <i class="fas fa-plus"></i>
+  </a>
+
+  <footer class="footer">
+    <p>© 2025 Águia Sport Club</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+
+  <!-- SCRIPT ESPECÍFICO PARA EXCLUSÃO -->
+  <script>
+    const timeKey = 'sub13'; // Pode ser dinâmico depois
+    let jogadores = [];
+
+    // === CARREGAR JOGADORES COM CHECKBOX ===
+    function carregarJogadoresComExclusao() {
+      const grid = document.getElementById('playersGrid');
+      grid.innerHTML = '<p class="loading">Carregando...</p>';
+
+      database.ref(`atletas/${timeKey}`).on('value', snap => {
+        const data = snap.val() || {};
+        jogadores = Object.entries(data).map(([id, info]) => ({ id, ...info }));
+        grid.innerHTML = '';
+
+        if (jogadores.length === 0) {
+          document.getElementById('noPlayers').style.display = 'block';
+          return;
+        }
+
+        document.getElementById('noPlayers').style.display = 'none';
+
+        jogadores.forEach(j => {
+          const card = document.createElement('div');
+          card.className = `player-card ${j.titular ? 'titular' : ''}`;
+          card.dataset.id = j.id;
+
+          card.innerHTML = `
+            <input type="checkbox" class="player-checkbox">
+            <img src="${j.foto || 'default-avatar.png'}" alt="${j.nome}" onerror="this.src='default-avatar.png'">
+            <h4>${j.nome}</h4>
+            <p>${j.posicao}</p>
+          `;
+
+          // Clique no card abre perfil
+          card.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('player-checkbox')) {
+              location.href = `player-profile.html?id=${j.id}`;
+            }
+          });
+
+          grid.appendChild(card);
+        });
+
+        setupExclusao();
+      });
+    }
+
+    // === CONFIGURAR EXCLUSÃO ===
+    function setupExclusao() {
+      const selectAll = document.getElementById('selectAll');
+      const deleteBtn = document.getElementById('deleteSelected');
+      const checkboxes = document.querySelectorAll('.player-checkbox');
+
+      // Selecionar todos
+      selectAll.onchange = () => {
+        checkboxes.forEach(cb => cb.checked = selectAll.checked);
+        updateDeleteButton();
+      };
+
+      // Atualizar botão ao marcar
+      checkboxes.forEach(cb => {
+        cb.onchange = () => {
+          const checkedCount = document.querySelectorAll('.player-checkbox:checked').length;
+          selectAll.checked = checkedCount === checkboxes.length && checkboxes.length > 0;
+          selectAll.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
+          updateDeleteButton();
+        };
+      });
+
+      // Botão de exclusão
+      deleteBtn.onclick = () => {
+        const selecionados = Array.from(document.querySelectorAll('.player-checkbox:checked'))
+          .map(cb => cb.closest('.player-card').dataset.id);
+
+        if (selecionados.length === 0) return;
+
+        if (confirm(`Tem certeza que deseja excluir ${selecionados.length} jogador(es)?`)) {
+          const batch = {};
+          selecionados.forEach(id => {
+            batch[`atletas/${timeKey}/${id}`] = null;
+          });
+
+          database.ref().update(batch)
+            .then(() => {
+              alert(`${selecionados.length} jogador(es) excluído(s) com sucesso!`);
+              selectAll.checked = false;
+              updateDeleteButton();
+            })
+            .catch(err => alert('Erro: ' + err.message));
+        }
+      };
+
+      function updateDeleteButton() {
+        const count = document.querySelectorAll('.player-checkbox:checked').length;
+        deleteBtn.textContent = `Excluir Selecionados (${count})`;
+        deleteBtn.classList.toggle('show', count > 0);
+      }
+    }
+
+    // === INICIAR ===
+    document.addEventListener('DOMContentLoaded', () => {
+      carregarJogadoresComExclusao();
+    });
+  </script>
+</body>
+</html>

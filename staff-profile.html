@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfil - Águia Sport Club</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .input-group { position: relative; }
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #666;
+      font-size: 1.1rem;
+    }
+    .password-toggle:hover { color: #1a73e8; }
+    .input-with-icon { padding-right: 40px; }
+    .message { margin: 10px 0; font-size: 0.9rem; text-align: center; }
+    .success { color: #27ae60; }
+    .error { color: #e74c3c; }
+    .loading { opacity: 0.6; pointer-events: none; }
+    .photo-preview { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 10px 0; }
+
+    /* LISTA DE STAFF TEMPORÁRIA */
+    .staff-list-container {
+      margin-top: 40px;
+      padding: 20px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      box-shadow: 0 6px 18px var(--shadow);
+    }
+    .staff-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .staff-list-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+    .staff-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      margin-bottom: 10px;
+      transition: transform 0.2s;
+    }
+    .staff-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .staff-item img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+    .staff-info h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .staff-info p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <!-- Avatar + Nome do Usuário -->
+    <div class="user-profile">
+      <a href="staff-profile.html" class="user-avatar-link" id="userAvatarLink" aria-label="Perfil do usuário">
+        <img src="avatar.png" alt="" class="user-avatar" id="userAvatar">
+      </a>
+      <span class="user-name" id="userName">Carregando...</span>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+      <a href="dashboard.html">Jogadores</a>
+      <a href="selecao-times.html" class="nav-chamada">
+        Chamada
+      </a>
+      <a href="staff-list.html">Equipe</a>
+      <a href="index.html">Sobre</a>
+    </nav>
+
+    <!-- Dark Mode -->
+    <div class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+      <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Botão Sair -->
+    <a href="#" class="logout-btn" id="logoutBtn" aria-label="Sair do sistema">
+      <i class="fas fa-sign-out-alt"></i>
+      <span class="logout-text">Sair</span>
+    </a>
+  </header>
+
+  <!-- PERFIL DO USUÁRIO LOGADO -->
+  <div class="profile-container">
+    <div class="profile-info-staff">
+      <img src="treinador.jpg" alt="Perfil" class="profile-img" id="profileImg">
+      <div style="text-align: center; margin: 10px 0;">
+        <input type="file" id="photoInput" accept="image/*" style="display:none;">
+        <button type="button" class="edit-btn" id="changePhotoBtn" style="font-size:0.9rem; padding:5px 10px;">Alterar Foto</button>
+        <img id="photoPreview" class="photo-preview" style="display:none;">
+      </div>
+
+      <form class="edit-form" id="staffForm">
+        <div class="input-group">
+          <label>Nome</label>
+          <input type="text" id="nome" readonly>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="email" readonly>
+        </div>
+        <div class="input-group">
+          <label>Senha</label>
+          <div style="position:relative;">
+            <input type="password" id="senha" value="********" readonly class="input-with-icon">
+            <i class="fas fa-eye password-toggle" id="toggleSenha"></i>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Confirmar Senha</label>
+          <div style="position:relative;">
+            <input type="password" id="confirmSenha" placeholder="Repita a nova senha" style="display:none;" class="input-with-icon">
+            <i class="fas fa-eye password-toggle" id="toggleConfirm" style="display:none;"></i>
+          </div>
+          <small id="senhaError" class="error" style="display:none;">As senhas não coincidem.</small>
+        </div>
+        <div class="input-group">
+          <label>Data de Nascimento</label>
+          <input type="text" id="nascimento" readonly>
+        </div>
+        <div class="input-group">
+          <label>Cargo</label>
+          <input type="text" id="cargo" readonly>
+        </div>
+        <div class="input-group">
+          <label>Telefone</label>
+          <input type="tel" id="telefone" readonly>
+        </div>
+        <div class="input-group">
+          <label>Instagram</label>
+          <input type="text" id="instagram" placeholder="@usuario" readonly>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="button-group">
+          <button type="button" class="edit-btn" id="editBtn">Editar</button>
+          <button type="button" class="save-btn" id="saveBtn" style="display:none;">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GAMBIARRA TEMPORÁRIA: LISTA TODOS OS STAFF -->
+  <div class="profile-container" style="margin-top: 40px;">
+    <div class="staff-list-container">
+      <div class="staff-list-header">
+        <h3 class="staff-list-title">Todos os Profissionais (Temporário)</h3>
+        <button type="button" class="edit-btn" id="loadAllStaffBtn" style="font-size:0.85rem; padding:6px 12px;">
+          Carregar Todos
+        </button>
+      </div>
+      <div id="staffList"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2025 Clube Atlético Águia
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="https://kit.fontawesome.com/seu-id-aqui.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // ================================================================
+    // CONFIGURAÇÃO DO FIREBASE
+    // ================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDOBPL9fkSQST6-XaXGPLdtz_LWWhU7d0w",
+      authDomain: "sport-club-1b9e5.firebaseapp.com",
+      databaseURL: "https://sport-club-1b9e5-default-rtdb.firebaseio.com",
+      projectId: "sport-club-1b9e5",
+      storageBucket: "sport-club-1b9e5.firebasestorage.app",
+      messagingSenderId: "854453548372",
+      appId: "1:854453548372:web:3d33cd08ebfdcc852b84c1"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+    const storage = firebase.storage();
+
+    // ================================================================
+    // ACESSO PROTEGIDO: SOMENTE USUÁRIOS LOGADOS
+    // ================================================================
+    // Quem pode acessar?
+    // → Apenas usuários autenticados via Firebase Auth
+    // → Redireciona para login.html se não estiver logado
+    // → Carrega dados do usuário logado em /staff/{uid}
+    // ================================================================
+
+    // Elementos DOM
+    const userName = document.getElementById('userName');
+    const userAvatar = document.getElementById('userAvatar');
+    const profileImg = document.getElementById('profileImg');
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+    const changePhotoBtn = document.getElementById('changePhotoBtn');
+    const editBtn = document.getElementById('editBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const message = document.getElementById('message');
+    const form = document.getElementById('staffForm');
+    const loadAllStaffBtn = document.getElementById('loadAllStaffBtn');
+    const staffList = document.getElementById('staffList');
+
+    // Campos do formulário
+    const nomeInput = document.getElementById('nome');
+    const emailInput = document.getElementById('email');
+    const senhaInput = document.getElementById('senha');
+    const confirmSenhaInput = document.getElementById('confirmSenha');
+    const nascimentoInput = document.getElementById('nascimento');
+    const cargoInput = document.getElementById('cargo');
+    const telefoneInput = document.getElementById('telefone');
+    const instagramInput = document.getElementById('instagram');
+
+    // Botões de olho
+    const toggleSenha = document.getElementById('toggleSenha');
+    const toggleConfirm = document.getElementById('toggleConfirm');
+    const senhaError = document.getElementById('senhaError');
+
+    let currentUser = null;
+    let isEditing = false;
+
+    // ================================================================
+    // FUNÇÕES AUXILIARES
+    // ================================================================
+    function showMessage(text, type = 'error') {
+      message.textContent = text;
+      message.className = `message ${type}`;
+    }
+
+    function hideMessage() {
+      message.textContent = '';
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    // ================================================================
+    // CARREGA PERFIL DO USUÁRIO LOGADO
+    // ================================================================
+    function loadUserData(user) {
+      db.ref(`staff/${user.uid}`).once('value').then(snap => {
+        if (!snap.exists()) {
+          showMessage('Dados não encontrados.', 'error');
+          return;
+        }
+
+        const data = snap.val();
+        currentUser = { uid: user.uid, ...data };
+
+        document.title = `${data.nome} - Perfil`;
+        userName.textContent = data.nome;
+        userAvatar.src = data.foto || 'avatar.png';
+        profileImg.src = data.foto || 'treinador.jpg';
+
+        nomeInput.value = data.nome || '';
+        emailInput.value = data.email || '';
+        nascimentoInput.value = data.nascimento ? formatDate(data.nascimento) : '';
+        cargoInput.value = data.cargo || '';
+        telefoneInput.value = data.telefone || '';
+        instagramInput.value = data.instagram || '';
+      }).catch(err => {
+        console.error(err);
+        showMessage('Erro ao carregar dados.', 'error');
+      });
+    }
+
+    // ================================================================
+    // GAMBIARRA: LISTAR TODOS OS STAFF DO FIREBASE
+    // ================================================================
+    // → Ignora autenticação
+    // → Lê TODOS os nós em /staff
+    // → Exibe em lista abaixo do perfil
+    // → Temporário: remover quando tiver staff-list.html
+    // ================================================================
+    loadAllStaffBtn.addEventListener('click', () => {
+      loadAllStaffBtn.disabled = true;
+      loadAllStaffBtn.textContent = 'Carregando...';
+      staffList.innerHTML = '';
+
+      db.ref('staff').once('value').then(snap => {
+        if (!snap.exists()) {
+          staffList.innerHTML = '<p style="color: var(--text-secondary);">Nenhum profissional cadastrado.</p>';
+          return;
+        }
+
+        const staffArray = [];
+        snap.forEach(child => {
+          const data = child.val();
+          staffArray.push({
+            uid: child.key,
+            ...data
+          });
+        });
+
+        // Ordena por nome
+        staffArray.sort((a, b) => a.nome?.localeCompare(b.nome));
+
+        staffList.innerHTML = staffArray.map(staff => `
+          <div class="staff-item">
+            <img src="${staff.foto || 'avatar.png'}" alt="${staff.nome}">
+            <div class="staff-info">
+              <h4>${staff.nome || 'Sem nome'}</h4>
+              <p>${staff.cargo || 'Cargo não informado'} • ${staff.email || ''}</p>
+            </div>
+          </div>
+        `).join('');
+
+      }).catch(err => {
+        console.error(err);
+        staffList.innerHTML = '<p class="error">Erro ao carregar lista.</p>';
+      }).finally(() => {
+        loadAllStaffBtn.disabled = false;
+        loadAllStaffBtn.textContent = 'Atualizar Lista';
+      });
+    });
+
+    // ================================================================
+    // BOTÃO EDITAR / SALVAR
+    // ================================================================
+    editBtn.addEventListener('click', () => {
+      isEditing = true;
+      form.querySelectorAll('input[readonly]').forEach(input => input.removeAttribute('readonly'));
+      confirmSenhaInput.style.display = 'block';
+      toggleConfirm.style.display = 'block';
+      editBtn.style.display = 'none';
+      saveBtn.style.display = 'inline-block';
+      changePhotoBtn.style.display = 'inline-block';
+      hideMessage();
+    });
+
+    toggleSenha.addEventListener('click', () => {
+      const type = senhaInput.type === 'password' ? 'text' : 'password';
+      senhaInput.type = type;
+      toggleSenha.classList.toggle('fa-eye-slash');
+    });
+
+    toggleConfirm.addEventListener('click', () => {
+      const type = confirmSenhaInput.type === 'password' ? 'text' : 'password';
+      confirmSenhaInput.type = type;
+      toggleConfirm.classList.toggle('fa-eye-slash');
+    });
+
+    confirmSenhaInput.addEventListener('input', () => {
+      if (confirmSenhaInput.value === '') {
+        senhaError.style.display = 'none';
+        return;
+      }
+      senhaError.style.display = senhaInput.value !== confirmSenhaInput.value ? 'block' : 'none';
+    });
+
+    changePhotoBtn.addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photoPreview.src = ev.target.result;
+          photoPreview.style.display = 'block';
+          profileImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      hideMessage();
+      if (senhaInput.value !== '********' && senhaInput.value !== confirmSenhaInput.value) {
+        showMessage('As senhas não coincidem.', 'error');
+        return;
+      }
+
+      saveBtn.classList.add('loading');
+      saveBtn.disabled = true;
+
+      try {
+        const updates = {
+          nome: nomeInput.value.trim(),
+          nascimento: nascimentoInput.value.trim(),
+          cargo: cargoInput.value.trim(),
+          telefone: telefoneInput.value.trim(),
+          instagram: instagramInput.value.trim()
+        };
+
+        if (photoInput.files[0]) {
+          const storageRef = storage.ref(`staff_photos/${currentUser.uid}.jpg`);
+          await storageRef.put(photoInput.files[0]);
+          updates.foto = await storageRef.getDownloadURL();
+        }
+
+        if (senhaInput.value !== '********' && senhaInput.value.length >= 6) {
+          await auth.currentUser.updatePassword(senhaInput.value);
+        }
+
+        await db.ref(`staff/${currentUser.uid}`).update(updates);
+
+        userName.textContent = updates.nome;
+        if (updates.foto) userAvatar.src = updates.foto;
+
+        showMessage('Perfil atualizado com sucesso!', 'success');
+        setTimeout(() => location.reload(), 1500);
+
+      } catch (error) {
+        console.error(error);
+        showMessage(
+          error.code === 'auth/requires-recent-login'
+            ? 'Faça login novamente para alterar a senha.'
+            : 'Erro ao salvar.',
+          'error'
+        );
+      } finally {
+        saveBtn.classList.remove('loading');
+        saveBtn.disabled = false;
+      }
+    });
+
+    // ================================================================
+    // LOGOUT
+    // ================================================================
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      auth.signOut().then(() => window.location.href = 'login.html');
+    });
+
+    // ================================================================
+    // VERIFICA AUTENTICAÇÃO
+    // ================================================================
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        loadUserData(user);
+      } else {
+        // REDIRECIONA PARA LOGIN
+        window.location.href = 'login.html';
+      }
+    });
+
+    // ================================================================
+    // TEMA (dark/light) - app.js já tem, mas reforça
+    // ================================================================
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const newTheme = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Carrega tema salvo
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+</body>
+</html>
