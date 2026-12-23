@@ -1,6 +1,12 @@
-# -Site-Sport-Club
-Um site de adminitração de clube de futebol.
+# Site Sport Club
 
-Login para visão Admin:
-Email:zeckliglinton@gmail.com
-Senha:123456
+Site de administracao de clube de futebol.
+
+## Sobre
+
+Projeto autoral de Zeck Kliglinton Duarte, parte da Blarck, criacao de RPG e sistemas interativos.
+
+## Autor
+
+Zeck Kliglinton Duarte
+GitHub: https://github.com/Zeck-Klig
